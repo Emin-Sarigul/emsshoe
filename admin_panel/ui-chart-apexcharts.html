@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detaylı İstatistik &amp; Grafikler | Emsshoe Admin</title>
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/bootstrap.css">
+    <link rel="stylesheet" href="assets/vendors/perfect-scrollbar/perfect-scrollbar.css">
+    <link rel="stylesheet" href="assets/vendors/bootstrap-icons/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/vendors/apexcharts/apexcharts.css">
+    <link rel="stylesheet" href="assets/css/app.css">
+    <style>
+        body { background-color: #F5F5F3; color: #111111; }
+        .sidebar-wrapper { background-color: #FFFFFF; border-right: 1px solid #E5E5E5; }
+        .sidebar-wrapper .menu .sidebar-item.active > .sidebar-link { background-color: #111111; }
+        .ems-admin-logo { font-weight: 800; font-size: 21px; letter-spacing: 0.08em; color: #111111; text-decoration: none; display: inline-flex; align-items: center; }
+        .card { border: 1px solid #E5E5E5; box-shadow: none; border-radius: 3px; }
+        .btn-primary { background-color: #111111; border-color: #111111; border-radius: 2px; }
+        .btn-primary:hover { background-color: #333333; border-color: #333333; }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <!-- Sadeleştirilmiş Emsshoe Yönetim Paneli Sol Menüsü -->
+        <div id="sidebar" class="active">
+            <div class="sidebar-wrapper active">
+                <div class="sidebar-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a href="index.html" class="ems-admin-logo">EMSSHOE</a>
+                        <div class="toggler">
+                            <a href="#" class="sidebar-hide d-xl-none d-block"><i class="bi bi-x bi-middle"></i></a>
+                        </div>
+                    </div>
+                    <div class="text-muted mt-1" style="font-size:12px;font-weight:600;">Mağaza İçerik Yönetim Sistemi</div>
+                </div>
+                <div class="sidebar-menu">
+                    <ul class="menu">
+                        <li class="sidebar-title">Yönetim Modülleri</li>
+
+                        <li class="sidebar-item">
+                            <a href="index.html" class="sidebar-link">
+                                <i class="bi bi-grid-fill"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a href="table-datatable.html" class="sidebar-link">
+                                <i class="bi bi-box-seam"></i>
+                                <span>Ürün Yönetimi</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a href="form-layout.html" class="sidebar-link">
+                                <i class="bi bi-megaphone-fill"></i>
+                                <span>Duyuru &amp; Kampanyalar</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a href="corporate.html" class="sidebar-link">
+                                <i class="bi bi-building"></i>
+                                <span>Kurumsal Sayfa İçerikleri</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item active">
+                            <a href="ui-chart-apexcharts.html" class="sidebar-link">
+                                <i class="bi bi-bar-chart-fill"></i>
+                                <span>İstatistik &amp; Grafikler</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-title">Ön Yüz Bağlantıları</li>
+
+                        <li class="sidebar-item">
+                            <a href="../index.html" class="sidebar-link">
+                                <i class="bi bi-shop"></i>
+                                <span>Mağaza Vitrinine Dön</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a href="../stats.html" class="sidebar-link">
+                                <i class="bi bi-graph-up"></i>
+                                <span>Sayılarla Emsshoe (Ön Yüz)</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ana İçerik -->
+        <div id="main">
+            <header class="mb-3">
+                <a href="#" class="burger-btn d-block d-xl-none">
+                    <i class="bi bi-justify fs-3"></i>
+                </a>
+            </header>
+
+            <div class="page-heading d-flex justify-content-between align-items-center flex-wrap">
+                <div>
+                    <h3>Detaylı Mağaza İstatistikleri ve Grafik Analizleri</h3>
+                    <p class="text-subtitle text-muted mb-0">ApexCharts ile aylık ciro, marka bazlı sneaker dağılımı, numara stok devir hızı ve teslimat metrikleri</p>
+                </div>
+                <a href="../stats.html" class="btn btn-outline-primary"><i class="bi bi-box-arrow-up-right me-1"></i> Ön Yüz "Sayılarla Emsshoe" Sayfası</a>
+            </div>
+
+            <div class="page-content">
+                <section class="section">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h4>Aylık Satış Hacmi (Sneaker vs Eşofman &amp; Aksesuar)</h4>
+                                </div>
+                                <div class="card-body">
+                                    <div id="chart-admin-area"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h4>Marka Bazlı Sneaker Satış Payları (2026)</h4>
+                                </div>
+                                <div class="card-body">
+                                    <div id="chart-admin-brands"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h4>Numara Bazlı Sneaker Talep Yoğunluğu (40 – 44.5 EU)</h4>
+                                </div>
+                                <div class="card-body">
+                                    <div id="chart-admin-sizes"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h4>Bölgesel Kargo Teslimat Süreleri (Ortalama Saat)</h4>
+                                </div>
+                                <div class="card-body">
+                                    <div id="chart-admin-delivery"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <footer>
+                <div class="footer clearfix mb-0 text-muted">
+                    <div class="float-start">
+                        <p>2026 &copy; Emsshoe Sneaker &amp; Spor Giyim Yönetim Paneli</p>
+                    </div>
+                    <div class="float-end">
+                        <p>Tasarımcı: <strong>Muhammet Emin Sarıgül</strong></p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="assets/vendors/perfect-scrollbar/perfect-scrollbar.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/vendors/apexcharts/apexcharts.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            new ApexCharts(document.querySelector("#chart-admin-area"), {
+                chart: { type: 'area', height: 300, toolbar: { show: false } },
+                colors: ['#111111', '#111827'],
+                dataLabels: { enabled: false },
+                stroke: { curve: 'smooth', width: 3 },
+                series: [
+                    { name: 'Sneaker (Çift)', data: [980, 1120, 1340, 1490, 1620, 1780, 1690, 1850, 2140, 2290, 2480] },
+                    { name: 'Üst Giyim & Aksesuar', data: [410, 460, 520, 590, 640, 710, 680, 760, 890, 940, 1080] }
+                ],
+                xaxis: { categories: ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas'] }
+            }).render();
+
+            new ApexCharts(document.querySelector("#chart-admin-brands"), {
+                chart: { type: 'donut', height: 315 },
+                labels: ['Nike (%31)', 'adidas Originals (%28)', 'New Balance (%18)', 'ASICS (%13)', 'Puma & Vans (%10)'],
+                series: [31, 28, 18, 13, 10],
+                colors: ['#111111', '#111827', '#3B82F6', '#475569', '#94A3B8'],
+                legend: { position: 'bottom' }
+            }).render();
+
+            new ApexCharts(document.querySelector("#chart-admin-sizes"), {
+                chart: { type: 'bar', height: 300, toolbar: { show: false } },
+                colors: ['#111111'],
+                plotOptions: { bar: { borderRadius: 4, columnWidth: '48%' } },
+                dataLabels: { enabled: true },
+                series: [{ name: 'Satılan Çift Adedi', data: [1420, 1680, 2840, 4120, 3890, 2650, 1180, 640] }],
+                xaxis: { categories: ['40 EU', '40.5 EU', '41 EU', '42 EU', '42.5 EU', '43 EU', '44 EU', '44.5 EU'] }
+            }).render();
+
+            new ApexCharts(document.querySelector("#chart-admin-delivery"), {
+                chart: { type: 'bar', height: 300, toolbar: { show: false } },
+                colors: ['#111827'],
+                plotOptions: { bar: { horizontal: true, borderRadius: 4, barHeight: '52%' } },
+                dataLabels: { enabled: true, formatter: function(v) { return v + " Saat"; } },
+                series: [{ name: 'Ortalama Teslimat', data: [4.5, 13.5, 18.0, 24.0, 28.5] }],
+                xaxis: { categories: ['Kocaeli (İzmit/Gebze)', 'İstanbul', 'Sakarya & Bursa', 'Ankara & İç Anadolu', 'İzmir & Ege'] }
+            }).render();
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurumsal Sayfa İçerik Yönetimi | Emsshoe Admin</title>
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/bootstrap.css">
+    <link rel="stylesheet" href="assets/vendors/perfect-scrollbar/perfect-scrollbar.css">
+    <link rel="stylesheet" href="assets/vendors/bootstrap-icons/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/app.css">
+    <style>
+        body { background-color: #F5F5F3; color: #111111; }
+        .sidebar-wrapper { background-color: #FFFFFF; border-right: 1px solid #E5E5E5; }
+        .sidebar-wrapper .menu .sidebar-item.active > .sidebar-link { background-color: #111111; }
+        .ems-admin-logo { font-weight: 800; font-size: 21px; letter-spacing: 0.08em; color: #111111; text-decoration: none; display: inline-flex; align-items: center; }
+        .card { border: 1px solid #E5E5E5; box-shadow: none; border-radius: 3px; }
+        .btn-primary { background-color: #111111; border-color: #111111; border-radius: 2px; }
+        .btn-primary:hover { background-color: #333333; border-color: #333333; }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <!-- Sadeleştirilmiş Emsshoe Yönetim Paneli Sol Menüsü -->
+        <div id="sidebar" class="active">
+            <div class="sidebar-wrapper active">
+                <div class="sidebar-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a href="index.html" class="ems-admin-logo">EMSSHOE</a>
+                        <div class="toggler">
+                            <a href="#" class="sidebar-hide d-xl-none d-block"><i class="bi bi-x bi-middle"></i></a>
+                        </div>
+                    </div>
+                    <div class="text-muted mt-1" style="font-size:12px;font-weight:600;">Mağaza İçerik Yönetim Sistemi</div>
+                </div>
+                <div class="sidebar-menu">
+                    <ul class="menu">
+                        <li class="sidebar-title">Yönetim Modülleri</li>
+
+                        <li class="sidebar-item">
+                            <a href="index.html" class="sidebar-link">
+                                <i class="bi bi-grid-fill"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a href="table-datatable.html" class="sidebar-link">
+                                <i class="bi bi-box-seam"></i>
+                                <span>Ürün Yönetimi</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a href="form-layout.html" class="sidebar-link">
+                                <i class="bi bi-megaphone-fill"></i>
+                                <span>Duyuru &amp; Kampanyalar</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item active">
+                            <a href="corporate.html" class="sidebar-link">
+                                <i class="bi bi-building"></i>
+                                <span>Kurumsal Sayfa İçerikleri</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a href="ui-chart-apexcharts.html" class="sidebar-link">
+                                <i class="bi bi-bar-chart-fill"></i>
+                                <span>İstatistik &amp; Grafikler</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-title">Ön Yüz Bağlantıları</li>
+
+                        <li class="sidebar-item">
+                            <a href="../index.html" class="sidebar-link">
+                                <i class="bi bi-shop"></i>
+                                <span>Mağaza Vitrinine Dön</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a href="../stats.html" class="sidebar-link">
+                                <i class="bi bi-graph-up"></i>
+                                <span>Sayılarla Emsshoe (Ön Yüz)</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ana İçerik -->
+        <div id="main">
+            <header class="mb-3">
+                <a href="#" class="burger-btn d-block d-xl-none">
+                    <i class="bi bi-justify fs-3"></i>
+                </a>
+            </header>
+
+            <div class="page-heading d-flex justify-content-between align-items-center flex-wrap">
+                <div>
+                    <h3>Kurumsal Sayfa İçerik Yönetimi</h3>
+                    <p class="text-subtitle text-muted mb-0">Ön yüzdeki Hakkımızda, Misyon-Vizyon ve Birimlerimiz sayfalarının metinlerini düzenleyin</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-outline-secondary" onclick="restoreDefaultCorporateTexts()">Varsayılan Metinleri Yükle</button>
+                    <a href="../about.html" class="btn btn-outline-primary"><i class="bi bi-box-arrow-up-right me-1"></i> Ön Yüzde Görüntüle</a>
+                </div>
+            </div>
+
+            <div class="page-content">
+                <div id="corp-save-alert" class="alert alert-primary" style="display:none;"></div>
+
+                <form id="admin-corporate-form" onsubmit="saveCorporateFromAdmin(event)">
+                    <!-- 1. Hakkımızda Sayfası İçerik Formu -->
+                    <div class="card mb-4">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h4 class="mb-0">1. Hakkımızda Sayfası (`about.html`)</h4>
+                            <a href="../about.html" class="btn btn-sm btn-light-primary">Sayfaya Git</a>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Hakkımızda Ana Başlık</label>
+                                <input type="text" id="ac-about-title" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">1. Paragraf (Kuruluş ve Tedarik Yapısı)</label>
+                                <textarea id="ac-about-text1" class="form-control" rows="3" required></textarea>
+                            </div>
+                            <div class="mb-0">
+                                <label class="form-label fw-bold">2. Paragraf (Koleksiyon ve Hizmet Standartları)</label>
+                                <textarea id="ac-about-text2" class="form-control" rows="3" required></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Misyon & Vizyon Sayfası İçerik Formu -->
+                    <div class="card mb-4">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h4 class="mb-0">2. Misyon ve Vizyon Sayfası (`mission-vision.html`)</h4>
+                            <a href="../mission-vision.html" class="btn btn-sm btn-light-primary">Sayfaya Git</a>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6 mb-3 mb-md-0">
+                                    <label class="form-label fw-bold">Misyon Başlığı</label>
+                                    <input type="text" id="ac-mission-title" class="form-control mb-2" required>
+                                    <label class="form-label fw-bold">Misyon Açıklama Metni</label>
+                                    <textarea id="ac-mission-text" class="form-control" rows="4" required></textarea>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">Vizyon Başlığı</label>
+                                    <input type="text" id="ac-vision-title" class="form-control mb-2" required>
+                                    <label class="form-label fw-bold">Vizyon Açıklama Metni</label>
+                                    <textarea id="ac-vision-text" class="form-control" rows="4" required></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Birimlerimiz Alt Sayfaları İçerik Formu -->
+                    <div class="card mb-4">
+                        <div class="card-header d-flex justify-content-between align-items-center flex-wrap">
+                            <h4 class="mb-0">3. Birimlerimiz Alt Sayfaları (`birim-lojistik.html`, `birim-kalite.html`, `birim-destek.html`)</h4>
+                            <div class="d-flex gap-1">
+                                <a href="../birim-lojistik.html" class="btn btn-sm btn-light-primary">Lojistik</a>
+                                <a href="../birim-kalite.html" class="btn btn-sm btn-light-primary">Kalite</a>
+                                <a href="../birim-destek.html" class="btn btn-sm btn-light-primary">Destek</a>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label fw-bold text-primary">Lojistik &amp; Depo Birimi Başlığı</label>
+                                    <input type="text" id="ac-lojistik-title" class="form-control mb-2" required>
+                                    <label class="form-label fw-bold">Birim Görev ve İşleyiş Metni</label>
+                                    <textarea id="ac-lojistik-text" class="form-control" rows="5" required></textarea>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label fw-bold text-primary">Kalite Kontrol &amp; Orijinallik Başlığı</label>
+                                    <input type="text" id="ac-kalite-title" class="form-control mb-2" required>
+                                    <label class="form-label fw-bold">Birim Görev ve İşleyiş Metni</label>
+                                    <textarea id="ac-kalite-text" class="form-control" rows="5" required></textarea>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label fw-bold text-primary">Müşteri Deneyimi &amp; Destek Başlığı</label>
+                                    <input type="text" id="ac-destek-title" class="form-control mb-2" required>
+                                    <label class="form-label fw-bold">Birim Görev ve İşleyiş Metni</label>
+                                    <textarea id="ac-destek-text" class="form-control" rows="5" required></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end mb-4">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-check2-all me-1"></i> Tüm Kurumsal Sayfa İçeriklerini Kaydet ve Güncelle
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <footer>
+                <div class="footer clearfix mb-0 text-muted">
+                    <div class="float-start">
+                        <p>2026 &copy; Emsshoe Sneaker &amp; Spor Giyim Yönetim Paneli</p>
+                    </div>
+                    <div class="float-end">
+                        <p>Tasarımcı: <strong>Muhammet Emin Sarıgül</strong></p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="assets/vendors/perfect-scrollbar/perfect-scrollbar.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="../js/emsshoe-data.js"></script>
+    <script>
+        function loadCorporateIntoForm() {
+            const corp = getEmsshoeCorporate();
+            document.getElementById('ac-about-title').value = corp.aboutTitle || "";
+            document.getElementById('ac-about-text1').value = corp.aboutText1 || "";
+            document.getElementById('ac-about-text2').value = corp.aboutText2 || "";
+            document.getElementById('ac-mission-title').value = corp.missionTitle || "";
+            document.getElementById('ac-mission-text').value = corp.missionText || "";
+            document.getElementById('ac-vision-title').value = corp.visionTitle || "";
+            document.getElementById('ac-vision-text').value = corp.visionText || "";
+            document.getElementById('ac-lojistik-title').value = corp.unitLojistikTitle || "";
+            document.getElementById('ac-lojistik-text').value = corp.unitLojistikText || "";
+            document.getElementById('ac-kalite-title').value = corp.unitKaliteTitle || "";
+            document.getElementById('ac-kalite-text').value = corp.unitKaliteText || "";
+            document.getElementById('ac-destek-title').value = corp.unitDestekTitle || "";
+            document.getElementById('ac-destek-text').value = corp.unitDestekText || "";
+        }
+
+        function saveCorporateFromAdmin(e) {
+            e.preventDefault();
+            const updated = {
+                aboutTitle: document.getElementById('ac-about-title').value.trim(),
+                aboutText1: document.getElementById('ac-about-text1').value.trim(),
+                aboutText2: document.getElementById('ac-about-text2').value.trim(),
+                missionTitle: document.getElementById('ac-mission-title').value.trim(),
+                missionText: document.getElementById('ac-mission-text').value.trim(),
+                visionTitle: document.getElementById('ac-vision-title').value.trim(),
+                visionText: document.getElementById('ac-vision-text').value.trim(),
+                unitLojistikTitle: document.getElementById('ac-lojistik-title').value.trim(),
+                unitLojistikText: document.getElementById('ac-lojistik-text').value.trim(),
+                unitKaliteTitle: document.getElementById('ac-kalite-title').value.trim(),
+                unitKaliteText: document.getElementById('ac-kalite-text').value.trim(),
+                unitDestekTitle: document.getElementById('ac-destek-title').value.trim(),
+                unitDestekText: document.getElementById('ac-destek-text').value.trim()
+            };
+            saveEmsshoeCorporate(updated);
+
+            const alertEl = document.getElementById('corp-save-alert');
+            alertEl.textContent = "Hakkımızda, Misyon-Vizyon ve Birimlerimiz sayfa içerikleri başarıyla güncellendi.";
+            alertEl.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(() => { alertEl.style.display = 'none'; }, 4000);
+        }
+
+        function restoreDefaultCorporateTexts() {
+            localStorage.removeItem(EMSSHOE_STORAGE_KEYS.CORPORATE);
+            loadCorporateIntoForm();
+        }
+
+        document.addEventListener('DOMContentLoaded', loadCorporateIntoForm);
+    </script>
+</body>
+
+</html>

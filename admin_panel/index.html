@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yönetim Paneli (Dashboard) | Emsshoe Admin</title>
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/bootstrap.css">
+    <link rel="stylesheet" href="assets/vendors/iconly/bold.css">
+    <link rel="stylesheet" href="assets/vendors/perfect-scrollbar/perfect-scrollbar.css">
+    <link rel="stylesheet" href="assets/vendors/bootstrap-icons/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/vendors/apexcharts/apexcharts.css">
+    <link rel="stylesheet" href="assets/css/app.css">
+    <style>
+        body { background-color: #F5F5F3; color: #111111; }
+        .sidebar-wrapper { background-color: #FFFFFF; border-right: 1px solid #E5E5E5; }
+        .sidebar-wrapper .menu .sidebar-item.active > .sidebar-link { background-color: #111111; }
+        .ems-admin-logo { font-weight: 800; font-size: 21px; letter-spacing: 0.08em; color: #111111; text-decoration: none; display: inline-flex; align-items: center; }
+        .card { border: 1px solid #E5E5E5; box-shadow: none; border-radius: 3px; }
+        .btn-primary { background-color: #111111; border-color: #111111; border-radius: 2px; }
+        .btn-primary:hover { background-color: #333333; border-color: #333333; }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <!-- Sadeleştirilmiş Emsshoe Yönetim Paneli Sol Menüsü -->
+        <div id="sidebar" class="active">
+            <div class="sidebar-wrapper active">
+                <div class="sidebar-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a href="index.html" class="ems-admin-logo">EMSSHOE</a>
+                        <div class="toggler">
+                            <a href="#" class="sidebar-hide d-xl-none d-block"><i class="bi bi-x bi-middle"></i></a>
+                        </div>
+                    </div>
+                    <div class="text-muted mt-1" style="font-size:12px;font-weight:600;">Mağaza İçerik Yönetim Sistemi</div>
+                </div>
+                <div class="sidebar-menu">
+                    <ul class="menu">
+                        <li class="sidebar-title">Yönetim Modülleri</li>
+
+                        <li class="sidebar-item active">
+                            <a href="index.html" class="sidebar-link">
+                                <i class="bi bi-grid-fill"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a href="table-datatable.html" class="sidebar-link">
+                                <i class="bi bi-box-seam"></i>
+                                <span>Ürün Yönetimi</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a href="form-layout.html" class="sidebar-link">
+                                <i class="bi bi-megaphone-fill"></i>
+                                <span>Duyuru &amp; Kampanyalar</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a href="corporate.html" class="sidebar-link">
+                                <i class="bi bi-building"></i>
+                                <span>Kurumsal Sayfa İçerikleri</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a href="ui-chart-apexcharts.html" class="sidebar-link">
+                                <i class="bi bi-bar-chart-fill"></i>
+                                <span>İstatistik &amp; Grafikler</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-title">Ön Yüz Bağlantıları</li>
+
+                        <li class="sidebar-item">
+                            <a href="../index.html" class="sidebar-link">
+                                <i class="bi bi-shop"></i>
+                                <span>Mağaza Vitrinine Dön</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a href="../stats.html" class="sidebar-link">
+                                <i class="bi bi-graph-up"></i>
+                                <span>Sayılarla Emsshoe (Ön Yüz)</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ana İçerik -->
+        <div id="main">
+            <header class="mb-3">
+                <a href="#" class="burger-btn d-block d-xl-none">
+                    <i class="bi bi-justify fs-3"></i>
+                </a>
+            </header>
+
+            <div class="page-heading d-flex justify-content-between align-items-center flex-wrap">
+                <div>
+                    <h3>Emsshoe Mağaza Yönetim Paneli</h3>
+                    <p class="text-subtitle text-muted mb-0">Katalog, duyuru ekleri, kurumsal metinler ve satış istatistikleri özeti</p>
+                </div>
+                <div class="d-flex gap-2 mt-2 mt-md-0">
+                    <a href="table-datatable.html" class="btn btn-primary"><i class="bi bi-plus-circle me-1"></i> Yeni Ürün Ekle</a>
+                    <a href="../index.html" class="btn btn-outline-dark"><i class="bi bi-box-arrow-up-right me-1"></i> Mağazayı Görüntüle</a>
+                </div>
+            </div>
+
+            <div class="page-content">
+                <section class="row">
+                    <div class="col-12 col-lg-9">
+                        <!-- İstatistik Kartları -->
+                        <div class="row">
+                            <div class="col-6 col-lg-3 col-md-6">
+                                <div class="card">
+                                    <div class="card-body px-3 py-4-5">
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="stats-icon blue" style="background-color:#111111;">
+                                                    <i class="iconly-boldBag-2"></i>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <h6 class="text-muted font-semibold">Aktif Ürün</h6>
+                                                <h6 class="font-extrabold mb-0" id="dash-product-count">10</h6>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-lg-3 col-md-6">
+                                <div class="card">
+                                    <div class="card-body px-3 py-4-5">
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="stats-icon green" style="background-color:#16A34A;">
+                                                    <i class="iconly-boldNotification"></i>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <h6 class="text-muted font-semibold">Duyuru &amp; Kampanya</h6>
+                                                <h6 class="font-extrabold mb-0" id="dash-ann-count">6</h6>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-lg-3 col-md-6">
+                                <div class="card">
+                                    <div class="card-body px-3 py-4-5">
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="stats-icon purple" style="background-color:#111827;">
+                                                    <i class="iconly-boldBuy"></i>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <h6 class="text-muted font-semibold">Kasım Satışı</h6>
+                                                <h6 class="font-extrabold mb-0">3.560 Adet</h6>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-lg-3 col-md-6">
+                                <div class="card">
+                                    <div class="card-body px-3 py-4-5">
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="stats-icon red" style="background-color:#111111;">
+                                                    <i class="iconly-boldShield-Done"></i>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <h6 class="text-muted font-semibold">Memnuniyet</h6>
+                                                <h6 class="font-extrabold mb-0">%98,4</h6>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Aylık Satış Hacmi Grafiği -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <h4>2026 Aylık Sneaker ve Spor Giyim Satış Performansı (TL Ciro &amp; Adet)</h4>
+                                        <a href="ui-chart-apexcharts.html" class="btn btn-sm btn-outline-primary">Tüm Grafik Raporları</a>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="admin-chart-sales"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Son Eklenen Ürünler Tablosu -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <h4>Katalogdaki Son Ürünler</h4>
+                                        <a href="table-datatable.html" class="btn btn-sm btn-primary">Ürün Yönetimine Git</a>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="table-responsive">
+                                            <table class="table table-hover mb-0">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Görsel</th>
+                                                        <th>Ürün Adı</th>
+                                                        <th>Kategori</th>
+                                                        <th>Etiket</th>
+                                                        <th>Fiyat</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="dash-recent-products"></tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sağ Sütun: Yönetici Profili, Kategori Dağılımı ve Hızlı Erişim -->
+                    <div class="col-12 col-lg-3">
+                        <div class="card">
+                            <div class="card-body py-4 px-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="avatar avatar-xl">
+                                        <img src="assets/images/faces/1.jpg" alt="Yönetici">
+                                    </div>
+                                    <div class="ms-3 name">
+                                        <h6 class="font-bold mb-1">Muhammet Emin Sarıgül</h6>
+                                        <h6 class="text-muted mb-0" style="font-size:12px;">Mağaza Yöneticisi</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h4>Kategori Dağılımı</h4>
+                            </div>
+                            <div class="card-body">
+                                <div id="admin-chart-categories"></div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h4>Hızlı Yönetim İşlemleri</h4>
+                            </div>
+                            <div class="card-body d-grid gap-2">
+                                <a href="table-datatable.html" class="btn btn-outline-primary text-start">
+                                    <i class="bi bi-box-seam me-2"></i> Ürün Ekle / Düzenle
+                                </a>
+                                <a href="form-layout.html" class="btn btn-outline-primary text-start">
+                                    <i class="bi bi-file-earmark-pdf me-2"></i> PDF / Word Ekli Duyuru Gir
+                                </a>
+                                <a href="corporate.html" class="btn btn-outline-primary text-start">
+                                    <i class="bi bi-pencil-square me-2"></i> Hakkımızda &amp; Birim Metinleri
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <footer>
+                <div class="footer clearfix mb-0 text-muted">
+                    <div class="float-start">
+                        <p>2026 &copy; Emsshoe Sneaker &amp; Spor Giyim Yönetim Paneli</p>
+                    </div>
+                    <div class="float-end">
+                        <p>Tasarımcı: <strong>Muhammet Emin Sarıgül</strong></p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="assets/vendors/perfect-scrollbar/perfect-scrollbar.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/vendors/apexcharts/apexcharts.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="../js/emsshoe-data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const products = getEmsshoeProducts();
+            const anns = getEmsshoeAnnouncements();
+            document.getElementById('dash-product-count').textContent = products.length + " Model";
+            document.getElementById('dash-ann-count').textContent = anns.length + " Aktif";
+
+            const tbody = document.getElementById('dash-recent-products');
+            tbody.innerHTML = products.slice(0, 5).map(p => `
+                <tr>
+                    <td><img src="../${p.image}" alt="${p.name}" style="width:46px;height:46px;object-fit:cover;border-radius:6px;border:1px solid #E2E8F0;"></td>
+                    <td class="font-bold">${p.name}</td>
+                    <td>${p.categoryLabel || p.category}</td>
+                    <td><span class="badge bg-primary">${p.badge || 'STANDART'}</span></td>
+                    <td class="font-bold">${formatTL(p.price)}</td>
+                </tr>
+            `).join('');
+
+            new ApexCharts(document.querySelector("#admin-chart-sales"), {
+                chart: { type: 'bar', height: 300, toolbar: { show: false } },
+                colors: ['#111111', '#111827'],
+                plotOptions: { bar: { borderRadius: 4, columnWidth: '50%' } },
+                dataLabels: { enabled: false },
+                series: [
+                    { name: 'Sneaker Satışı (Adet)', data: [980, 1120, 1340, 1490, 1620, 1780, 1690, 1850, 2140, 2290, 2480] },
+                    { name: 'Tekstil & Aksesuar (Adet)', data: [410, 460, 520, 590, 640, 710, 680, 760, 890, 940, 1080] }
+                ],
+                xaxis: { categories: ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas'] }
+            }).render();
+
+            new ApexCharts(document.querySelector("#admin-chart-categories"), {
+                chart: { type: 'donut', height: 260 },
+                labels: ['Sneaker', 'Eşofman & Üst Giyim', 'Aksesuar'],
+                series: [62, 25, 13],
+                colors: ['#111111', '#111827', '#64748B'],
+                legend: { position: 'bottom' }
+            }).render();
+        });
+    </script>
+</body>
+
+</html>

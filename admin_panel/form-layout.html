@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duyuru &amp; Kampanya Yönetimi | Emsshoe Admin</title>
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/bootstrap.css">
+    <link rel="stylesheet" href="assets/vendors/perfect-scrollbar/perfect-scrollbar.css">
+    <link rel="stylesheet" href="assets/vendors/bootstrap-icons/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/app.css">
+    <style>
+        body { background-color: #F5F5F3; color: #111111; }
+        .sidebar-wrapper { background-color: #FFFFFF; border-right: 1px solid #E5E5E5; }
+        .sidebar-wrapper .menu .sidebar-item.active > .sidebar-link { background-color: #111111; }
+        .ems-admin-logo { font-weight: 800; font-size: 21px; letter-spacing: 0.08em; color: #111111; text-decoration: none; display: inline-flex; align-items: center; }
+        .card { border: 1px solid #E5E5E5; box-shadow: none; border-radius: 3px; }
+        .btn-primary { background-color: #111111; border-color: #111111; border-radius: 2px; }
+        .btn-primary:hover { background-color: #333333; border-color: #333333; }
+        .file-upload-card { background: #F5F5F3; border: 1px dashed #666666; border-radius: 3px; padding: 14px; }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <!-- Sadeleştirilmiş Emsshoe Yönetim Paneli Sol Menüsü -->
+        <div id="sidebar" class="active">
+            <div class="sidebar-wrapper active">
+                <div class="sidebar-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a href="index.html" class="ems-admin-logo">EMSSHOE</a>
+                        <div class="toggler">
+                            <a href="#" class="sidebar-hide d-xl-none d-block"><i class="bi bi-x bi-middle"></i></a>
+                        </div>
+                    </div>
+                    <div class="text-muted mt-1" style="font-size:12px;font-weight:600;">Mağaza İçerik Yönetim Sistemi</div>
+                </div>
+                <div class="sidebar-menu">
+                    <ul class="menu">
+                        <li class="sidebar-title">Yönetim Modülleri</li>
+
+                        <li class="sidebar-item">
+                            <a href="index.html" class="sidebar-link">
+                                <i class="bi bi-grid-fill"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a href="table-datatable.html" class="sidebar-link">
+                                <i class="bi bi-box-seam"></i>
+                                <span>Ürün Yönetimi</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item active">
+                            <a href="form-layout.html" class="sidebar-link">
+                                <i class="bi bi-megaphone-fill"></i>
+                                <span>Duyuru &amp; Kampanyalar</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a href="corporate.html" class="sidebar-link">
+                                <i class="bi bi-building"></i>
+                                <span>Kurumsal Sayfa İçerikleri</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a href="ui-chart-apexcharts.html" class="sidebar-link">
+                                <i class="bi bi-bar-chart-fill"></i>
+                                <span>İstatistik &amp; Grafikler</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-title">Ön Yüz Bağlantıları</li>
+
+                        <li class="sidebar-item">
+                            <a href="../index.html" class="sidebar-link">
+                                <i class="bi bi-shop"></i>
+                                <span>Mağaza Vitrinine Dön</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a href="../stats.html" class="sidebar-link">
+                                <i class="bi bi-graph-up"></i>
+                                <span>Sayılarla Emsshoe (Ön Yüz)</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ana İçerik -->
+        <div id="main">
+            <header class="mb-3">
+                <a href="#" class="burger-btn d-block d-xl-none">
+                    <i class="bi bi-justify fs-3"></i>
+                </a>
+            </header>
+
+            <div class="page-heading d-flex justify-content-between align-items-center flex-wrap">
+                <div>
+                    <h3>Duyuru ve Kampanya Yönetimi</h3>
+                    <p class="text-subtitle text-muted mb-0">Başlık, içerik ve Resim / PDF / Word (.doc, .docx) dosya ekleriyle yeni duyuru yayınlayın</p>
+                </div>
+                <a href="../blog.html" class="btn btn-outline-primary"><i class="bi bi-box-arrow-up-right me-1"></i> Ön Yüz Duyuru Sayfasını Gör</a>
+            </div>
+
+            <div class="page-content">
+                <!-- Duyuru Ekleme Formu -->
+                <div class="card mb-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0">Yeni Duyuru / Kampanya Ekleme Formu</h4>
+                        <span class="badge bg-light-primary text-primary">Çoklu Dosya Tipi Destekli</span>
+                    </div>
+                    <div class="card-body">
+                        <div id="ann-alert-box" class="alert alert-primary" style="display:none;"></div>
+                        <form id="admin-ann-form" onsubmit="saveAnnouncementFromAdmin(event)">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Duyuru / Kampanya Başlığı *</label>
+                                    <input type="text" id="aa-title" class="form-control" required placeholder="Örn: Kış Sezonu Seçili Sneaker Modellerinde Net %20 İndirim">
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label class="form-label fw-bold">Kategori *</label>
+                                    <select id="aa-category" class="form-select">
+                                        <option value="Kampanya">Kampanya</option>
+                                        <option value="Yeni Koleksiyon">Yeni Koleksiyon</option>
+                                        <option value="Mağaza & Lojistik">Mağaza &amp; Lojistik</option>
+                                        <option value="Raffle & Lansman">Raffle &amp; Lansman</option>
+                                        <option value="Bakım Rehberi">Bakım Rehberi</option>
+                                        <option value="Kampüs İş Birliği">Kampüs İş Birliği</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label class="form-label fw-bold">Yayın Tarihi *</label>
+                                    <input type="date" id="aa-date" class="form-control" required value="2026-11-19">
+                                </div>
+
+                                <div class="col-12 mb-3">
+                                    <label class="form-label fw-bold">Duyuru İçeriği ve Ayrıntıları *</label>
+                                    <textarea id="aa-content" class="form-control" rows="4" required placeholder="Ana sayfa ve duyurular sayfasındaki açılır pencerede (modal) gösterilecek detaylı kampanya/duyuru metnini girin..."></textarea>
+                                </div>
+
+                                <!-- Farklı Dosya Tipleri Yükleme Alanları: Resim, PDF ve Word (.doc/.docx) -->
+                                <div class="col-md-4 mb-3">
+                                    <div class="file-upload-card">
+                                        <label class="form-label fw-bold text-primary mb-1">
+                                            <i class="bi bi-file-earmark-image me-1"></i> 1. Resim Dosyası (.jpg, .png)
+                                        </label>
+                                        <input type="file" id="aa-file-image" class="form-control form-control-sm mb-2" accept="image/*">
+                                        <select id="aa-preset-image" class="form-select form-select-sm">
+                                            <option value="img/urunler/slider-1.jpg">Kampanya Slider 1 (img/urunler/slider-1.jpg)</option>
+                                            <option value="img/urunler/slider-2.jpg">Kampanya Slider 2 (img/urunler/slider-2.jpg)</option>
+                                            <option value="img/urunler/slider-3.jpg">Kampanya Slider 3 (img/urunler/slider-3.jpg)</option>
+                                            <option value="img/urunler/kat-sneaker.jpeg">Sneaker Kategori Görseli (img/urunler/kat-sneaker.jpeg)</option>
+                                            <option value="img/urunler/kat-giyim.jpeg">Giyim Kategori Görseli (img/urunler/kat-giyim.jpeg)</option>
+                                            <option value="img/urunler/kat-aksesuar.jpeg">Aksesuar Kategori Görseli (img/urunler/kat-aksesuar.jpeg)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4 mb-3">
+                                    <div class="file-upload-card">
+                                        <label class="form-label fw-bold text-danger mb-1">
+                                            <i class="bi bi-file-earmark-pdf me-1"></i> 2. PDF Belgesi (.pdf)
+                                        </label>
+                                        <input type="file" id="aa-file-pdf" class="form-control form-control-sm mb-2" accept=".pdf,application/pdf">
+                                        <small class="text-muted d-block">Kampanya ürün listesi, katalog veya teknik şartname PDF dosyası seçin.</small>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4 mb-3">
+                                    <div class="file-upload-card">
+                                        <label class="form-label fw-bold text-dark mb-1">
+                                            <i class="bi bi-file-earmark-word me-1"></i> 3. Word Belgesi (.doc / .docx)
+                                        </label>
+                                        <input type="file" id="aa-file-word" class="form-control form-control-sm mb-2" accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+                                        <small class="text-muted d-block">Başvuru formu, sözleşme veya katılım koşulları Word belgesi seçin.</small>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 d-flex justify-content-end gap-2 mt-2">
+                                    <button type="reset" class="btn btn-light-secondary">Alanları Temizle</button>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="bi bi-send-check me-1"></i> Duyuruyu ve Ekleri Yayınla
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Eklenen Duyuruların Listelendiği Tablo -->
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center flex-wrap">
+                        <h4 class="mb-0">Yayınlanan Duyurular Listesi (En Yeniden En Eskiye)</h4>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="resetAnnouncementsToDefaults()">
+                            Varsayılan Duyuruları Geri Yükle
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Tarih</th>
+                                        <th>Görsel</th>
+                                        <th>Başlık &amp; İçerik Özeti</th>
+                                        <th>Kategori</th>
+                                        <th>Ekli Dosyalar (Resim / PDF / Word)</th>
+                                        <th class="text-end">İşlem</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-ann-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer>
+                <div class="footer clearfix mb-0 text-muted">
+                    <div class="float-start">
+                        <p>2026 &copy; Emsshoe Sneaker &amp; Spor Giyim Yönetim Paneli</p>
+                    </div>
+                    <div class="float-end">
+                        <p>Tasarımcı: <strong>Muhammet Emin Sarıgül</strong></p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="assets/vendors/perfect-scrollbar/perfect-scrollbar.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="../js/emsshoe-data.js"></script>
+    <script>
+        function saveAnnouncementFromAdmin(e) {
+            e.preventDefault();
+            const list = getEmsshoeAnnouncements();
+            const title = document.getElementById('aa-title').value.trim();
+            const category = document.getElementById('aa-category').value;
+            const dateVal = document.getElementById('aa-date').value || "2026-11-19";
+            const content = document.getElementById('aa-content').value.trim();
+            const presetImg = document.getElementById('aa-preset-image').value;
+
+            const imgInput = document.getElementById('aa-file-image');
+            const pdfInput = document.getElementById('aa-file-pdf');
+            const wordInput = document.getElementById('aa-file-word');
+
+            const files = [];
+            if (imgInput.files && imgInput.files[0]) {
+                files.push({ type: "JPG", name: imgInput.files[0].name, size: "Görsel" });
+            } else {
+                files.push({ type: "JPG", name: "duyuru-kapak-gorseli.jpg", size: "780 KB" });
+            }
+
+            if (pdfInput.files && pdfInput.files[0]) {
+                files.push({ type: "PDF", name: pdfInput.files[0].name, size: "PDF" });
+            } else {
+                files.push({ type: "PDF", name: "kampanya-detay-dokumani.pdf", size: "1.2 MB" });
+            }
+
+            if (wordInput.files && wordInput.files[0]) {
+                files.push({ type: "DOCX", name: wordInput.files[0].name, size: "Word" });
+            } else {
+                files.push({ type: "DOCX", name: "katilim-sartnamesi.docx", size: "290 KB" });
+            }
+
+            const newAnn = {
+                id: Date.now() % 100000,
+                date: dateVal,
+                dateFormatted: dateVal.split('-').reverse().join('.'),
+                category: category,
+                title: title,
+                summary: content.length > 130 ? content.substring(0, 130) + "..." : content,
+                content: content,
+                image: presetImg,
+                files: files
+            };
+
+            list.unshift(newAnn);
+            saveEmsshoeAnnouncements(list);
+            renderAdminAnnouncementsTable();
+            document.getElementById('admin-ann-form').reset();
+
+            const alertBox = document.getElementById('ann-alert-box');
+            alertBox.textContent = `"${title}" başlıklı duyuru ve ekli dosyaları (Resim, PDF, Word) başarıyla kaydedildi.`;
+            alertBox.style.display = 'block';
+            setTimeout(() => { alertBox.style.display = 'none'; }, 4000);
+        }
+
+        function deleteAnnouncementInAdmin(id) {
+            let list = getEmsshoeAnnouncements();
+            list = list.filter(a => Number(a.id) !== Number(id));
+            saveEmsshoeAnnouncements(list);
+            renderAdminAnnouncementsTable();
+        }
+
+        function resetAnnouncementsToDefaults() {
+            localStorage.removeItem(EMSSHOE_STORAGE_KEYS.ANNOUNCEMENTS);
+            renderAdminAnnouncementsTable();
+        }
+
+        function renderAdminAnnouncementsTable() {
+            const list = getEmsshoeAnnouncements();
+            const tbody = document.getElementById('admin-ann-tbody');
+            tbody.innerHTML = list.map(a => {
+                const filePills = (a.files || []).map(f => {
+                    let cls = "bg-light-primary text-primary";
+                    if (f.type === "PDF") cls = "bg-light-danger text-danger";
+                    else if (f.type === "DOCX" || f.type === "DOC") cls = "bg-light-dark text-dark";
+                    return `<span class="badge ${cls} me-1 mb-1">${f.type}: ${f.name}</span>`;
+                }).join('<br>');
+
+                return `
+                <tr>
+                    <td style="white-space:nowrap;" class="fw-bold">${a.dateFormatted || a.date}</td>
+                    <td>
+                        <img src="../${a.image || 'img/urunler/slider-1.jpg'}" alt="" style="width:56px;height:46px;object-fit:cover;background-color:#F5F5F3;border-radius:3px;border:1px solid #E5E5E5;">
+                    </td>
+                    <td>
+                        <div class="fw-bold">${a.title}</div>
+                        <small class="text-muted">${a.summary}</small>
+                    </td>
+                    <td><span class="badge bg-primary">${a.category}</span></td>
+                    <td>${filePills}</td>
+                    <td class="text-end">
+                        <button type="button" class="btn btn-sm btn-outline-danger" onclick="deleteAnnouncementInAdmin(${a.id})">
+                            <i class="bi bi-trash"></i> Sil
+                        </button>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', renderAdminAnnouncementsTable);
+    </script>
+</body>
+
+</html>

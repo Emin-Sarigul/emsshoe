@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürün Yönetimi | Emsshoe Admin</title>
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/bootstrap.css">
+    <link rel="stylesheet" href="assets/vendors/perfect-scrollbar/perfect-scrollbar.css">
+    <link rel="stylesheet" href="assets/vendors/bootstrap-icons/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/app.css">
+    <style>
+        body { background-color: #F5F5F3; color: #111111; }
+        .sidebar-wrapper { background-color: #FFFFFF; border-right: 1px solid #E5E5E5; }
+        .sidebar-wrapper .menu .sidebar-item.active > .sidebar-link { background-color: #111111; }
+        .ems-admin-logo { font-weight: 800; font-size: 21px; letter-spacing: 0.08em; color: #111111; text-decoration: none; display: inline-flex; align-items: center; }
+        .card { border: 1px solid #E5E5E5; box-shadow: none; border-radius: 3px; }
+        .btn-primary { background-color: #111111; border-color: #111111; border-radius: 2px; }
+        .btn-primary:hover { background-color: #333333; border-color: #333333; }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <!-- Sadeleştirilmiş Emsshoe Yönetim Paneli Sol Menüsü -->
+        <div id="sidebar" class="active">
+            <div class="sidebar-wrapper active">
+                <div class="sidebar-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a href="index.html" class="ems-admin-logo">EMSSHOE</a>
+                        <div class="toggler">
+                            <a href="#" class="sidebar-hide d-xl-none d-block"><i class="bi bi-x bi-middle"></i></a>
+                        </div>
+                    </div>
+                    <div class="text-muted mt-1" style="font-size:12px;font-weight:600;">Mağaza İçerik Yönetim Sistemi</div>
+                </div>
+                <div class="sidebar-menu">
+                    <ul class="menu">
+                        <li class="sidebar-title">Yönetim Modülleri</li>
+
+                        <li class="sidebar-item">
+                            <a href="index.html" class="sidebar-link">
+                                <i class="bi bi-grid-fill"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item active">
+                            <a href="table-datatable.html" class="sidebar-link">
+                                <i class="bi bi-box-seam"></i>
+                                <span>Ürün Yönetimi</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a href="form-layout.html" class="sidebar-link">
+                                <i class="bi bi-megaphone-fill"></i>
+                                <span>Duyuru &amp; Kampanyalar</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a href="corporate.html" class="sidebar-link">
+                                <i class="bi bi-building"></i>
+                                <span>Kurumsal Sayfa İçerikleri</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a href="ui-chart-apexcharts.html" class="sidebar-link">
+                                <i class="bi bi-bar-chart-fill"></i>
+                                <span>İstatistik &amp; Grafikler</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-title">Ön Yüz Bağlantıları</li>
+
+                        <li class="sidebar-item">
+                            <a href="../index.html" class="sidebar-link">
+                                <i class="bi bi-shop"></i>
+                                <span>Mağaza Vitrinine Dön</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a href="../stats.html" class="sidebar-link">
+                                <i class="bi bi-graph-up"></i>
+                                <span>Sayılarla Emsshoe (Ön Yüz)</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ana İçerik -->
+        <div id="main">
+            <header class="mb-3">
+                <a href="#" class="burger-btn d-block d-xl-none">
+                    <i class="bi bi-justify fs-3"></i>
+                </a>
+            </header>
+
+            <div class="page-heading d-flex justify-content-between align-items-center flex-wrap">
+                <div>
+                    <h3>Ürün ve Katalog Yönetimi</h3>
+                    <p class="text-subtitle text-muted mb-0">Yeni sneaker, eşofman veya aksesuar ekleyin; mevcut ürünleri düzenleyin</p>
+                </div>
+                <a href="../category.html" class="btn btn-outline-primary"><i class="bi bi-eye me-1"></i> Ön Yüzde Ürünleri Gör</a>
+            </div>
+
+            <div class="page-content">
+                <!-- Ürün Ekleme / Düzenleme Formu -->
+                <div class="card mb-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0" id="prod-form-heading">Yeni Ürün Ekleme / Düzenleme Formu</h4>
+                        <span class="badge bg-light-primary text-primary">Ön Yüz Entegreli</span>
+                    </div>
+                    <div class="card-body">
+                        <div id="prod-alert-box" class="alert alert-primary" style="display:none;"></div>
+                        <form id="admin-product-form" onsubmit="saveProductFromAdmin(event)">
+                            <input type="hidden" id="ap-id" value="">
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label fw-bold">Ürün Adı *</label>
+                                    <input type="text" id="ap-name" class="form-control" required placeholder="Örn: Nike Air Max 90 Essential">
+                                </div>
+                                <div class="col-md-2 mb-3">
+                                    <label class="form-label fw-bold">Stok Kodu (SKU)</label>
+                                    <input type="text" id="ap-sku" class="form-control" placeholder="EMS-NK-9012">
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label class="form-label fw-bold">Kategori *</label>
+                                    <select id="ap-category" class="form-select" onchange="autoFillSizesByCategory()">
+                                        <option value="sneaker">Sneaker</option>
+                                        <option value="giyim">Eşofman &amp; Üst Giyim</option>
+                                        <option value="aksesuar">Aksesuar</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label class="form-label fw-bold">Rozet / Etiket *</label>
+                                    <select id="ap-badge" class="form-select">
+                                        <option value="YENİ">YENİ (Yeni Gelenler)</option>
+                                        <option value="%20 İNDİRİM">%20 İNDİRİM (İndirimdekiler)</option>
+                                        <option value="POPÜLER">POPÜLER</option>
+                                        <option value="">Etiketsiz (Standart)</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-3 mb-3">
+                                    <label class="form-label fw-bold">Satış Fiyatı (TL) *</label>
+                                    <input type="number" id="ap-price" class="form-control" required placeholder="Örn: 5290">
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label class="form-label fw-bold">İndirim Öncesi Fiyat (TL)</label>
+                                    <input type="number" id="ap-old-price" class="form-control" placeholder="Opsiyonel (Örn: 6600)">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Beden / Numara Seçenekleri (Virgülle Ayırın) *</label>
+                                    <input type="text" id="ap-sizes" class="form-control" required value="40, 41, 42, 42.5, 43, 44, 44.5">
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Ürün Görseli Yükle (Dosya Seçimi)</label>
+                                    <input type="file" id="ap-image-file" class="form-control" accept="image/*">
+                                    <small class="text-muted">Bilgisayarınızdan ürün fotoğrafı seçin veya sağdan hazır katalog görseli belirleyin.</small>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Katalog Görseli (Önizleme Yolu)</label>
+                                    <select id="ap-image-preset" class="form-select">
+                                        <option value="img/urunler/sneaker-1.jpg">New Balance 530 Silver / Metallic (img/urunler/sneaker-1.jpg)</option>
+                                        <option value="img/urunler/sneaker-2.jpg">Nike Dunk Low White / Black Panda (img/urunler/sneaker-2.jpg)</option>
+                                        <option value="img/urunler/sneaker-3.jpg">Adidas Samba OG Cloud White / Core Black (img/urunler/sneaker-3.jpg)</option>
+                                        <option value="img/urunler/sneaker-4.jpg">Nike Zoom Vomero 5 Photon Dust / Metallic (img/urunler/sneaker-4.jpg)</option>
+                                        <option value="img/urunler/giyim-1.jpg">Nike Solo Swoosh Fleece Hoodie Siyah (img/urunler/giyim-1.jpg)</option>
+                                        <option value="img/urunler/giyim-2.jpg">Adidas Essentials Crewneck Heather Grey (img/urunler/giyim-2.jpg)</option>
+                                        <option value="img/urunler/giyim-3.jpg">Nike Solo Swoosh Open-Hem Eşofman Altı Siyah (img/urunler/giyim-3.jpg)</option>
+                                        <option value="img/urunler/aksesuar-1.jpg">Carhartt WIP Essentials Bag Small Siyah (img/urunler/aksesuar-1.jpg)</option>
+                                        <option value="img/urunler/aksesuar-2.jpg">New Era 9FORTY NY Yankees Cap Siyah (img/urunler/aksesuar-2.jpg)</option>
+                                        <option value="img/urunler/aksesuar-3.jpg">Nike Everyday Plus Cushioned 3'lü Çorap (img/urunler/aksesuar-3.jpg)</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-12 mb-3">
+                                    <label class="form-label fw-bold">Ürün Teknik Açıklaması *</label>
+                                    <textarea id="ap-desc" class="form-control" rows="2" required placeholder="Ürünün taban teknolojisi, saya materyali ve kalıp detaylarını yazın..."></textarea>
+                                </div>
+
+                                <div class="col-12 d-flex justify-content-end gap-2">
+                                    <button type="button" class="btn btn-light-secondary" onclick="resetProductForm()">Formu Temizle</button>
+                                    <button type="submit" class="btn btn-primary"><i class="bi bi-check2-circle me-1"></i> Ürünü Kaydet</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Mevcut Ürünlerin Listelendiği Tablo -->
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center flex-wrap">
+                        <h4 class="mb-0">Mevcut Ürün Listesi (<span id="admin-prod-total">10</span> Ürün)</h4>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="resetCatalogToDefaults()">
+                            Varsayılan Ürünleri Geri Yükle
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>ID / SKU</th>
+                                        <th>Görsel</th>
+                                        <th>Ürün Adı</th>
+                                        <th>Kategori</th>
+                                        <th>Etiket</th>
+                                        <th>Numara / Bedenler</th>
+                                        <th>Fiyat (TL)</th>
+                                        <th class="text-end">İşlemler</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-products-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer>
+                <div class="footer clearfix mb-0 text-muted">
+                    <div class="float-start">
+                        <p>2026 &copy; Emsshoe Sneaker &amp; Spor Giyim Yönetim Paneli</p>
+                    </div>
+                    <div class="float-end">
+                        <p>Tasarımcı: <strong>Muhammet Emin Sarıgül</strong></p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="assets/vendors/perfect-scrollbar/perfect-scrollbar.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="../js/emsshoe-data.js"></script>
+    <script>
+        function autoFillSizesByCategory() {
+            const cat = document.getElementById('ap-category').value;
+            const sizesInput = document.getElementById('ap-sizes');
+            if (cat === 'sneaker') sizesInput.value = "40, 41, 42, 42.5, 43, 44, 44.5";
+            else if (cat === 'giyim') sizesInput.value = "S, M, L, XL";
+            else sizesInput.value = "Standart";
+        }
+
+        function resetProductForm() {
+            document.getElementById('admin-product-form').reset();
+            document.getElementById('ap-id').value = "";
+            document.getElementById('prod-form-heading').textContent = "Yeni Ürün Ekleme / Düzenleme Formu";
+        }
+
+        function editProductInAdmin(id) {
+            const products = getEmsshoeProducts();
+            const item = products.find(p => Number(p.id) === Number(id));
+            if (!item) return;
+
+            document.getElementById('ap-id').value = item.id;
+            document.getElementById('ap-name').value = item.name;
+            document.getElementById('ap-sku').value = item.sku || "";
+            document.getElementById('ap-category').value = item.category;
+            document.getElementById('ap-badge').value = item.badge || "";
+            document.getElementById('ap-price').value = item.price;
+            document.getElementById('ap-old-price').value = item.oldPrice || "";
+            document.getElementById('ap-sizes').value = (item.sizes || []).join(', ');
+            document.getElementById('ap-image-preset').value = item.image || "img/urunler/sneaker-1.jpg";
+            document.getElementById('ap-desc').value = item.shortDesc || item.description || "";
+            document.getElementById('prod-form-heading').textContent = "Ürün Düzenleniyor: " + item.name;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function deleteProductInAdmin(id) {
+            let products = getEmsshoeProducts();
+            products = products.filter(p => Number(p.id) !== Number(id));
+            saveEmsshoeProducts(products);
+            renderAdminProductsTable();
+        }
+
+        function resetCatalogToDefaults() {
+            localStorage.removeItem(EMSSHOE_STORAGE_KEYS.PRODUCTS);
+            renderAdminProductsTable();
+        }
+
+        function saveProductFromAdmin(e) {
+            e.preventDefault();
+            const products = getEmsshoeProducts();
+            const editId = document.getElementById('ap-id').value;
+            const cat = document.getElementById('ap-category').value;
+            const catLabels = { sneaker: "Sneaker", giyim: "Eşofman & Üst Giyim", aksesuar: "Aksesuar" };
+            const badgeVal = document.getElementById('ap-badge').value;
+            let badgeType = "new";
+            if (badgeVal.indexOf("İNDİRİM") > -1) badgeType = "discount";
+            else if (badgeVal === "POPÜLER") badgeType = "popular";
+
+            const sizesArr = document.getElementById('ap-sizes').value.split(',').map(s => s.trim()).filter(Boolean);
+            const imgPath = document.getElementById('ap-image-preset').value;
+            const descVal = document.getElementById('ap-desc').value.trim();
+
+            const prodData = {
+                id: editId ? Number(editId) : (Date.now() % 100000),
+                sku: document.getElementById('ap-sku').value.trim() || ("EMS-NEW-" + Math.floor(100 + Math.random() * 900)),
+                name: document.getElementById('ap-name').value.trim(),
+                category: cat,
+                categoryLabel: catLabels[cat] || "Sneaker",
+                price: Number(document.getElementById('ap-price').value),
+                oldPrice: document.getElementById('ap-old-price').value ? Number(document.getElementById('ap-old-price').value) : null,
+                badge: badgeVal,
+                badgeType: badgeType,
+                isNew: badgeVal === "YENİ",
+                isDiscount: badgeVal.indexOf("İNDİRİM") > -1,
+                image: imgPath,
+                images: [imgPath],
+                gallery: [imgPath],
+                sizes: sizesArr.length > 0 ? sizesArr : ["42"],
+                shortDesc: descVal,
+                description: descVal
+            };
+
+            if (editId) {
+                const idx = products.findIndex(p => Number(p.id) === Number(editId));
+                if (idx > -1) products[idx] = Object.assign({}, products[idx], prodData);
+            } else {
+                products.unshift(prodData);
+            }
+
+            saveEmsshoeProducts(products);
+            renderAdminProductsTable();
+            resetProductForm();
+
+            const alertBox = document.getElementById('prod-alert-box');
+            alertBox.textContent = `"${prodData.name}" başarıyla kaydedildi ve mağaza kataloğuna eklendi.`;
+            alertBox.style.display = 'block';
+            setTimeout(() => { alertBox.style.display = 'none'; }, 3500);
+        }
+
+        function renderAdminProductsTable() {
+            const products = getEmsshoeProducts();
+            document.getElementById('admin-prod-total').textContent = products.length;
+            const tbody = document.getElementById('admin-products-tbody');
+            tbody.innerHTML = products.map(p => {
+                let badgeClass = "bg-primary";
+                if (p.badge && p.badge.indexOf("İNDİRİM") > -1) badgeClass = "bg-danger";
+                else if (p.badge === "POPÜLER") badgeClass = "bg-dark";
+                else if (!p.badge) badgeClass = "bg-secondary";
+
+                return `
+                <tr>
+                    <td>
+                        <div class="fw-bold">#${p.id}</div>
+                        <small class="text-muted">${p.sku || ''}</small>
+                    </td>
+                    <td>
+                        <img src="../${p.image}" alt="${p.name}" style="width:52px;height:52px;aspect-ratio:1/1;object-fit:cover;background-color:#F5F5F3;border-radius:3px;border:1px solid #E5E5E5;">
+                    </td>
+                    <td class="fw-bold">${p.name}</td>
+                    <td>${p.categoryLabel || p.category}</td>
+                    <td><span class="badge ${badgeClass}">${p.badge || 'Standart'}</span></td>
+                    <td><small>${(p.sizes || []).join(', ')}</small></td>
+                    <td>
+                        <div class="fw-bold text-primary">${formatTL(p.price)}</div>
+                        ${p.oldPrice ? `<small class="text-muted text-decoration-line-through">${formatTL(p.oldPrice)}</small>` : ''}
+                    </td>
+                    <td class="text-end">
+                        <button type="button" class="btn btn-sm btn-outline-primary me-1" onclick="editProductInAdmin(${p.id})">
+                            <i class="bi bi-pencil"></i> Düzenle
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-danger" onclick="deleteProductInAdmin(${p.id})">
+                            <i class="bi bi-trash"></i> Sil
+                        </button>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', renderAdminProductsTable);
+    </script>
+</body>
+
+</html>

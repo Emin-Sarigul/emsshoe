@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="tr" class="no-js">
+
+<head>
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<link rel="shortcut icon" href="img/fav.png">
+	<meta name="author" content="Muhammet Emin Sarıgül">
+	<meta name="description" content="Emsshoe Üye Girişi ve Kayıt Ol">
+	<meta charset="UTF-8">
+	<title>Giriş Yap / Kayıt Ol | Emsshoe Sneaker &amp; Spor Giyim</title>
+
+	<link rel="stylesheet" href="css/linearicons.css">
+	<link rel="stylesheet" href="css/font-awesome.min.css">
+	<link rel="stylesheet" href="css/themify-icons.css">
+	<link rel="stylesheet" href="css/bootstrap.css">
+	<link rel="stylesheet" href="css/main.css">
+	<link rel="stylesheet" href="css/emsshoe.css">
+</head>
+
+<body>
+
+	<!-- Ortak Header Alanı -->
+	<header class="header_area">
+		<div class="main_menu">
+			<nav class="navbar navbar-expand-xl navbar-light main_box">
+				<div class="container">
+					<a class="navbar-brand logo_h ems-brand-logo" href="index.html">EMSSHOE</a>
+					<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+					 aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Menüyü Aç">
+						<span class="icon-bar"></span>
+						<span class="icon-bar"></span>
+						<span class="icon-bar"></span>
+					</button>
+					<div class="collapse navbar-collapse offset" id="navbarSupportedContent">
+						<ul class="nav navbar-nav menu_nav">
+							<li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+							<li class="nav-item submenu dropdown">
+								<a href="category.html" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true"
+								 aria-expanded="false">Ürünlerimiz</a>
+								<ul class="dropdown-menu">
+									<li class="nav-item"><a class="nav-link" href="category.html?cat=sneaker">Sneaker</a></li>
+									<li class="nav-item"><a class="nav-link" href="category.html?cat=giyim">Eşofman &amp; Üst Giyim</a></li>
+									<li class="nav-item"><a class="nav-link" href="category.html?cat=aksesuar">Aksesuar</a></li>
+									<li class="nav-item"><a class="nav-link" href="category.html?filter=new">Yeni Gelenler</a></li>
+									<li class="nav-item"><a class="nav-link" href="category.html?filter=discount">İndirimdekiler</a></li>
+								</ul>
+							</li>
+							<li class="nav-item submenu dropdown">
+								<a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true"
+								 aria-expanded="false">Birimlerimiz</a>
+								<ul class="dropdown-menu">
+									<li class="nav-item"><a class="nav-link" href="birim-lojistik.html">Lojistik &amp; Depo Birimi</a></li>
+									<li class="nav-item"><a class="nav-link" href="birim-kalite.html">Kalite Kontrol &amp; Orijinallik Birimi</a></li>
+									<li class="nav-item"><a class="nav-link" href="birim-destek.html">Müşteri Deneyimi &amp; Destek Birimi</a></li>
+								</ul>
+							</li>
+							<li class="nav-item"><a class="nav-link" href="stats.html">Sayılarla Emsshoe</a></li>
+							<li class="nav-item"><a class="nav-link" href="about.html">Hakkımızda</a></li>
+							<li class="nav-item"><a class="nav-link" href="mission-vision.html">Misyon-Vizyon</a></li>
+							<li class="nav-item"><a class="nav-link" href="contact.html">İletişim</a></li>
+						</ul>
+						<ul class="nav navbar-nav navbar-right">
+							<li class="nav-item" id="ems-nav-auth-item">
+								<a href="login.html" class="ems-auth-link" title="Üye Girişi / Kayıt Ol">
+									<i class="fa fa-user-o mr-1"></i> Giriş Yap
+								</a>
+							</li>
+							<li class="nav-item">
+								<a href="cart.html" class="ems-cart-link" title="Sepetim">
+									<span class="ti-bag"></span>
+									<span class="ems-cart-badge">0</span>
+								</a>
+							</li>
+							<li class="nav-item">
+								<a href="admin_panel/index.html" class="ems-admin-link" title="Yönetim Paneli">
+									Yönetim
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</nav>
+		</div>
+	</header>
+
+	<section class="banner-area organic-breadcrumb">
+		<div class="container">
+			<div class="breadcrumb-banner d-flex flex-wrap align-items-center justify-content-between">
+				<div>
+					<h1>Hesap ve Üye Girişi</h1>
+					<nav class="d-flex align-items-center">
+						<a href="index.html">Ana Sayfa<span class="lnr lnr-arrow-right mx-2"></span></a>
+						<span>Giriş Yap / Kayıt Ol</span>
+					</nav>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section_gap">
+		<div class="container">
+			<div class="row justify-content-center">
+				<div class="col-lg-6 col-md-8">
+					<!-- Aktif Oturum Kutusu (Kullanıcı Giriş Yapmışsa Görünür) -->
+					<div id="logged-in-account-box" style="display:none;background:#F5F5F3;border:1px solid #E5E5E5;border-radius:3px;padding:34px;text-align:center;">
+						<span class="banner-tag">Aktif Üye Oturumu</span>
+						<h3 id="acc-user-name" style="margin-bottom:6px;font-size:24px;"></h3>
+						<p id="acc-user-email" style="color:#666666;margin-bottom:22px;font-size:14px;"></p>
+						<div class="d-flex justify-content-center flex-wrap" style="gap:10px;">
+							<a href="category.html" class="primary-btn" style="line-height:42px;padding:0 24px;">Alışverişe Devam Et</a>
+							<a href="cart.html" class="ems-btn-outline">Sepetime Git</a>
+							<button type="button" class="ems-btn-outline" onclick="handlePageLogout()">Çıkış Yap</button>
+						</div>
+					</div>
+
+					<!-- Giriş Yap / Kayıt Ol Sekmeli Form Kutusu -->
+					<div id="auth-tabs-box" style="background:#FFFFFF;border:1px solid #E5E5E5;border-radius:3px;overflow:hidden;">
+						<div class="d-flex" style="border-bottom:1px solid #E5E5E5;background:#F5F5F3;">
+							<button type="button" id="tab-btn-login" onclick="switchAuthTab('login')"
+							 style="flex:1;padding:15px;border:none;background:#111111;color:#FFFFFF;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:0.05em;cursor:pointer;">
+								Giriş Yap
+							</button>
+							<button type="button" id="tab-btn-register" onclick="switchAuthTab('register')"
+							 style="flex:1;padding:15px;border:none;background:#F5F5F3;color:#111111;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:0.05em;cursor:pointer;">
+								Kayıt Ol
+							</button>
+						</div>
+
+						<div style="padding:32px;">
+							<div id="auth-feedback-box" style="display:none;background:#F5F5F3;border:1px solid #111111;padding:12px 16px;margin-bottom:20px;font-size:13px;color:#111111;font-weight:600;"></div>
+
+							<!-- Giriş Yap Formu -->
+							<form id="ems-login-form" onsubmit="handleLoginSubmit(event)">
+								<div class="form-group">
+									<label style="font-size:12px;font-weight:700;text-transform:uppercase;color:#111111;">E-posta Adresi *</label>
+									<input type="email" id="login-email" class="form-control" required placeholder="ornek@eposta.com" style="border-radius:2px;border-color:#E5E5E5;height:44px;">
+								</div>
+								<div class="form-group">
+									<label style="font-size:12px;font-weight:700;text-transform:uppercase;color:#111111;">Şifre *</label>
+									<input type="password" id="login-password" class="form-control" required placeholder="••••••••" style="border-radius:2px;border-color:#E5E5E5;height:44px;">
+								</div>
+								<div class="d-flex justify-content-between align-items-center mb-3" style="font-size:13px;">
+									<label class="mb-0" style="cursor:pointer;">
+										<input type="checkbox" checked class="mr-1"> Oturumu açık tut
+									</label>
+									<span class="text-muted">Raffle &amp; Sipariş Takibi</span>
+								</div>
+								<button type="submit" class="primary-btn btn-block" style="line-height:46px;width:100%;cursor:pointer;">
+									Giriş Yap
+								</button>
+							</form>
+
+							<!-- Kayıt Ol Formu -->
+							<form id="ems-register-form" style="display:none;" onsubmit="handleRegisterSubmit(event)">
+								<div class="form-group">
+									<label style="font-size:12px;font-weight:700;text-transform:uppercase;color:#111111;">Ad Soyad *</label>
+									<input type="text" id="reg-name" class="form-control" required placeholder="Örn: Emin Sarıgül" style="border-radius:2px;border-color:#E5E5E5;height:44px;">
+								</div>
+								<div class="form-group">
+									<label style="font-size:12px;font-weight:700;text-transform:uppercase;color:#111111;">E-posta Adresi *</label>
+									<input type="email" id="reg-email" class="form-control" required placeholder="ornek@eposta.com" style="border-radius:2px;border-color:#E5E5E5;height:44px;">
+								</div>
+								<div class="form-group">
+									<label style="font-size:12px;font-weight:700;text-transform:uppercase;color:#111111;">Tercih Edilen Sneaker Numarası</label>
+									<select id="reg-size" class="form-control" style="border-radius:2px;border-color:#E5E5E5;height:44px;">
+										<option value="42">42 EU</option>
+										<option value="40">40 EU</option>
+										<option value="41">41 EU</option>
+										<option value="42.5">42.5 EU</option>
+										<option value="43">43 EU</option>
+										<option value="44">44 EU</option>
+										<option value="44.5">44.5 EU</option>
+									</select>
+								</div>
+								<div class="form-group">
+									<label style="font-size:12px;font-weight:700;text-transform:uppercase;color:#111111;">Şifre *</label>
+									<input type="password" id="reg-password" class="form-control" required minlength="4" placeholder="En az 4 karakter" style="border-radius:2px;border-color:#E5E5E5;height:44px;">
+								</div>
+								<button type="submit" class="primary-btn btn-block" style="line-height:46px;width:100%;cursor:pointer;">
+									Hesap Oluştur ve Giriş Yap
+								</button>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Ortak Footer Alanı -->
+	<footer class="footer-area section_gap">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-4 col-md-6 col-sm-6 mb-4 mb-lg-0">
+					<div class="single-footer-widget">
+						<h6>Emsshoe Hakkında</h6>
+						<p>
+							Kocaeli İzmit merkezli Emsshoe; resmi distribütör çıkışlı sneaker koleksiyonlarını, sokak giyim tekstilini ve profesyonel sneaker bakım ekipmanlarını 6 aşamalı orijinallik kontrolüyle sunar.
+						</p>
+						<p class="mb-0" style="color:#E5E5E5;font-weight:500;">
+							<i class="fa fa-map-marker mr-2"></i> Yahya Kaptan Mah. Şehit Ergün Köncü Sok. No: 24/A İzmit / Kocaeli
+						</p>
+						<p class="mt-2 mb-0" style="color:#E5E5E5;font-weight:500;">
+							<i class="fa fa-phone mr-2"></i> 0 (262) 321 48 90 &nbsp;|&nbsp; <i class="fa fa-envelope-o mr-1"></i> iletisim@emsshoe.com.tr
+						</p>
+					</div>
+				</div>
+				<div class="col-lg-2 col-md-6 col-sm-6 mb-4 mb-lg-0">
+					<div class="single-footer-widget">
+						<h6>Kategoriler</h6>
+						<ul class="footer-links-list">
+							<li><a href="category.html?cat=sneaker">Sneaker (40–44.5)</a></li>
+							<li><a href="category.html?cat=giyim">Eşofman &amp; Üst Giyim</a></li>
+							<li><a href="category.html?cat=aksesuar">Aksesuar &amp; Bakım</a></li>
+							<li><a href="category.html?filter=new">Yeni Gelenler</a></li>
+							<li><a href="category.html?filter=discount">İndirimdekiler (%20)</a></li>
+						</ul>
+					</div>
+				</div>
+				<div class="col-lg-3 col-md-6 col-sm-6 mb-4 mb-lg-0">
+					<div class="single-footer-widget">
+						<h6>Kurumsal &amp; Birimler</h6>
+						<ul class="footer-links-list">
+							<li><a href="about.html">Hakkımızda</a></li>
+							<li><a href="mission-vision.html">Misyon &amp; Vizyon</a></li>
+							<li><a href="stats.html">Sayılarla Emsshoe</a></li>
+							<li><a href="birim-lojistik.html">Lojistik &amp; Depo Birimi</a></li>
+							<li><a href="birim-kalite.html">Kalite Kontrol &amp; Orijinallik Birimi</a></li>
+							<li><a href="birim-destek.html">Müşteri Deneyimi &amp; Destek Birimi</a></li>
+						</ul>
+					</div>
+				</div>
+				<div class="col-lg-3 col-md-6 col-sm-6">
+					<div class="single-footer-widget">
+						<h6>Sosyal Medya &amp; Erişim</h6>
+						<p>Yeni lansman ve çekiliş (Raffle) duyuruları için resmi hesaplarımızı takip edin.</p>
+						<div class="footer-social d-flex align-items-center mb-3">
+							<a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fa fa-instagram"></i></a>
+							<a href="https://twitter.com" target="_blank" aria-label="Twitter"><i class="fa fa-twitter"></i></a>
+							<a href="https://youtube.com" target="_blank" aria-label="YouTube"><i class="fa fa-youtube-play"></i></a>
+							<a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fa fa-facebook"></i></a>
+						</div>
+						<a href="contact.html" class="ems-btn-outline" style="font-size:12px;padding:7px 14px;">Şikayet ve Öneri Formu</a>
+					</div>
+				</div>
+			</div>
+			<div class="footer-bottom d-flex justify-content-between align-items-center flex-wrap">
+				<p class="footer-text m-0">
+					&copy; 2026 <strong>Emsshoe Sneaker &amp; Spor Giyim</strong>. Tüm hakları saklıdır.
+				</p>
+				<p class="footer-text m-0" style="color:#E5E5E5;">
+					Tasarım ve Geliştirme: <strong>Muhammet Emin Sarıgül</strong> (Kocaeli Üniversitesi BSM)
+				</p>
+			</div>
+		</div>
+	</footer>
+
+	<script src="js/vendor/jquery-2.2.4.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.11.0/umd/popper.min.js" crossorigin="anonymous"></script>
+	<script src="js/vendor/bootstrap.min.js"></script>
+	<script src="js/emsshoe-data.js"></script>
+	<script>
+		function switchAuthTab(tab) {
+			const loginForm = document.getElementById('ems-login-form');
+			const regForm = document.getElementById('ems-register-form');
+			const btnLogin = document.getElementById('tab-btn-login');
+			const btnReg = document.getElementById('tab-btn-register');
+
+			if (tab === 'login') {
+				loginForm.style.display = 'block';
+				regForm.style.display = 'none';
+				btnLogin.style.background = '#111111';
+				btnLogin.style.color = '#FFFFFF';
+				btnReg.style.background = '#F5F5F3';
+				btnReg.style.color = '#111111';
+			} else {
+				loginForm.style.display = 'none';
+				regForm.style.display = 'block';
+				btnReg.style.background = '#111111';
+				btnReg.style.color = '#FFFFFF';
+				btnLogin.style.background = '#F5F5F3';
+				btnLogin.style.color = '#111111';
+			}
+		}
+
+		function refreshAccountPageUI() {
+			const user = getEmsshoeUser();
+			const loggedBox = document.getElementById('logged-in-account-box');
+			const tabsBox = document.getElementById('auth-tabs-box');
+
+			if (user && user.name) {
+				loggedBox.style.display = 'block';
+				tabsBox.style.display = 'none';
+				document.getElementById('acc-user-name').textContent = user.name;
+				document.getElementById('acc-user-email').textContent = user.email + (user.size ? "  |  Kayıtlı Numara: " + user.size + " EU" : "");
+			} else {
+				loggedBox.style.display = 'none';
+				tabsBox.style.display = 'block';
+			}
+		}
+
+		function handleLoginSubmit(e) {
+			e.preventDefault();
+			const email = document.getElementById('login-email').value.trim();
+			let usersDb = [];
+			try {
+				const raw = localStorage.getItem(EMSSHOE_STORAGE_KEYS.USERS_DB);
+				if (raw) usersDb = JSON.parse(raw);
+			} catch (err) {}
+
+			const found = usersDb.find(u => u.email.toLowerCase() === email.toLowerCase());
+			const displayName = found ? found.name : email.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+
+			const userObj = {
+				name: displayName,
+				email: email,
+				size: found ? found.size : "42"
+			};
+			setEmsshoeUser(userObj);
+			showEmsshoeToast("Hoş geldiniz, " + userObj.name);
+			refreshAccountPageUI();
+		}
+
+		function handleRegisterSubmit(e) {
+			e.preventDefault();
+			const name = document.getElementById('reg-name').value.trim();
+			const email = document.getElementById('reg-email').value.trim();
+			const size = document.getElementById('reg-size').value;
+
+			let usersDb = [];
+			try {
+				const raw = localStorage.getItem(EMSSHOE_STORAGE_KEYS.USERS_DB);
+				if (raw) usersDb = JSON.parse(raw);
+			} catch (err) {}
+
+			const userObj = { name: name, email: email, size: size };
+			usersDb.push(userObj);
+			localStorage.setItem(EMSSHOE_STORAGE_KEYS.USERS_DB, JSON.stringify(usersDb));
+
+			setEmsshoeUser(userObj);
+			showEmsshoeToast("Hesabınız oluşturuldu ve giriş yapıldı: " + name);
+			refreshAccountPageUI();
+		}
+
+		function handlePageLogout() {
+			logoutEmsshoeUser();
+			refreshAccountPageUI();
+		}
+
+		document.addEventListener('DOMContentLoaded', refreshAccountPageUI);
+	</script>
+</body>
+
+</html>

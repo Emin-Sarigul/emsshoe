@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="tr" class="no-js">
+
+<head>
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<link rel="shortcut icon" href="img/fav.png">
+	<meta name="author" content="Muhammet Emin Sarıgül">
+	<meta name="description" content="Sayılarla Emsshoe - Mağaza Satış Hacmi, Kategori Dağılımı, Müşteri Memnuniyeti ve Lojistik İstatistikleri">
+	<meta charset="UTF-8">
+	<title>Sayılarla Emsshoe | Mağaza İstatistikleri ve Veriler</title>
+
+	<link rel="stylesheet" href="css/linearicons.css">
+	<link rel="stylesheet" href="css/font-awesome.min.css">
+	<link rel="stylesheet" href="css/themify-icons.css">
+	<link rel="stylesheet" href="css/bootstrap.css">
+	<link rel="stylesheet" href="admin_panel/assets/vendors/apexcharts/apexcharts.css">
+	<link rel="stylesheet" href="css/main.css">
+	<link rel="stylesheet" href="css/emsshoe.css">
+</head>
+
+<body>
+
+	<!-- Ortak Header Alanı -->
+	<header class="header_area">
+		<div class="main_menu">
+			<nav class="navbar navbar-expand-xl navbar-light main_box">
+				<div class="container">
+					<a class="navbar-brand logo_h ems-brand-logo" href="index.html">EMSSHOE</a>
+					<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+					 aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Menüyü Aç">
+						<span class="icon-bar"></span>
+						<span class="icon-bar"></span>
+						<span class="icon-bar"></span>
+					</button>
+					<div class="collapse navbar-collapse offset" id="navbarSupportedContent">
+						<ul class="nav navbar-nav menu_nav ml-auto">
+							<li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+							<li class="nav-item submenu dropdown">
+								<a href="category.html" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true"
+								 aria-expanded="false">Ürünlerimiz</a>
+								<ul class="dropdown-menu">
+									<li class="nav-item"><a class="nav-link" href="category.html?cat=sneaker">Sneaker</a></li>
+									<li class="nav-item"><a class="nav-link" href="category.html?cat=giyim">Eşofman &amp; Üst Giyim</a></li>
+									<li class="nav-item"><a class="nav-link" href="category.html?cat=aksesuar">Aksesuar</a></li>
+									<li class="nav-item"><a class="nav-link" href="category.html?filter=new">Yeni Gelenler</a></li>
+									<li class="nav-item"><a class="nav-link" href="category.html?filter=discount">İndirimdekiler</a></li>
+								</ul>
+							</li>
+							<li class="nav-item submenu dropdown">
+								<a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true"
+								 aria-expanded="false">Birimlerimiz</a>
+								<ul class="dropdown-menu">
+									<li class="nav-item"><a class="nav-link" href="birim-lojistik.html">Lojistik &amp; Depo Birimi</a></li>
+									<li class="nav-item"><a class="nav-link" href="birim-kalite.html">Kalite Kontrol &amp; Orijinallik Birimi</a></li>
+									<li class="nav-item"><a class="nav-link" href="birim-destek.html">Müşteri Deneyimi &amp; Destek Birimi</a></li>
+								</ul>
+							</li>
+							<li class="nav-item active"><a class="nav-link" href="stats.html">Sayılarla Emsshoe</a></li>
+							<li class="nav-item"><a class="nav-link" href="about.html">Hakkımızda</a></li>
+							<li class="nav-item"><a class="nav-link" href="mission-vision.html">Misyon-Vizyon</a></li>
+							<li class="nav-item"><a class="nav-link" href="contact.html">İletişim</a></li>
+						</ul>
+						<ul class="nav navbar-nav navbar-right">
+							<li class="nav-item" id="ems-nav-auth-item">
+								<a href="login.html" class="ems-auth-link" title="Üye Girişi / Kayıt Ol">
+									<i class="fa fa-user-o mr-1"></i> Giriş Yap
+								</a>
+							</li>
+							<li class="nav-item">
+								<a href="cart.html" class="ems-cart-link" title="Sepetim">
+									<span class="ti-bag"></span>
+									<span class="ems-cart-badge">0</span>
+								</a>
+							</li>
+							<li class="nav-item">
+								<a href="admin_panel/index.html" class="ems-admin-link" title="Yönetim Paneli">
+									Yönetim
+								</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</nav>
+		</div>
+	</header>
+
+	<section class="banner-area organic-breadcrumb">
+		<div class="container">
+			<div class="breadcrumb-banner d-flex flex-wrap align-items-center justify-content-between">
+				<div>
+					<h1>Sayılarla Emsshoe</h1>
+					<nav class="d-flex align-items-center">
+						<a href="index.html">Ana Sayfa<span class="lnr lnr-arrow-right mx-2"></span></a>
+						<span>Mağaza Verileri ve Performans Grafikleri</span>
+					</nav>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section_gap">
+		<div class="container">
+			<!-- Üst Özet Rakam Kartları -->
+			<div class="row mb-4">
+				<div class="col-lg-3 col-md-6">
+					<div class="ems-stat-card">
+						<div class="stat-icon"><i class="fa fa-cubes"></i></div>
+						<h3>18.420+</h3>
+						<p>2026 Yılında Teslim Edilen Çift Sneaker ve Spor Giyim Ürünü</p>
+					</div>
+				</div>
+				<div class="col-lg-3 col-md-6">
+					<div class="ems-stat-card">
+						<div class="stat-icon"><i class="fa fa-check-square-o"></i></div>
+						<h3>%98,4</h3>
+						<p>Doğrulanmış Müşteri Memnuniyeti ve Kalıp Uyumu Oranı</p>
+					</div>
+				</div>
+				<div class="col-lg-3 col-md-6">
+					<div class="ems-stat-card">
+						<div class="stat-icon"><i class="fa fa-clock-o"></i></div>
+						<h3>5,8 Saat</h3>
+						<p>Sipariş Sonrası Ortalama Kalite Kontrol ve Kargoya Teslim Hızı</p>
+					</div>
+				</div>
+				<div class="col-lg-3 col-md-6">
+					<div class="ems-stat-card">
+						<div class="stat-icon"><i class="fa fa-shield"></i></div>
+						<h3>%100</h3>
+						<p>6 Aşamalı Barkod, UV Dikiş ve Orijinal Kutu Doğrulama Oranı</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- Grafik 1 ve 2 -->
+			<div class="row">
+				<div class="col-lg-8 mb-4">
+					<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px;padding:24px;height:100%;">
+						<div class="d-flex justify-content-between align-items-center mb-3">
+							<div>
+								<h5 class="mb-1">2026 Aylık Satış Hacmi (Adet Bazlı)</h5>
+								<small class="text-muted">Ocak – Kasım 2026 dönemi aylık sneaker ve tekstil gönderim grafiği</small>
+							</div>
+							<span class="ems-ann-tag">Canlı Veri</span>
+						</div>
+						<div id="chart-monthly-sales"></div>
+					</div>
+				</div>
+				<div class="col-lg-4 mb-4">
+					<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px;padding:24px;height:100%;">
+						<div class="mb-3">
+							<h5 class="mb-1">Kategori Bazlı Ürün Dağılımı</h5>
+							<small class="text-muted">Toplam satış hacminin ürün gruplarına göre oranı (%)</small>
+						</div>
+						<div id="chart-category-dist"></div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Grafik 3 ve 4 -->
+			<div class="row">
+				<div class="col-lg-6 mb-4">
+					<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px;padding:24px;height:100%;">
+						<div class="mb-3">
+							<h5 class="mb-1">Çeyrek Bazlı Müşteri Memnuniyet ve İlk Seferde Doğru Numara Oranı (%)</h5>
+							<small class="text-muted">Kalıp danışmanlığı sonrası numara değişimine gerek kalmadan tamamlanan siparişler</small>
+						</div>
+						<div id="chart-customer-satisfaction"></div>
+					</div>
+				</div>
+				<div class="col-lg-6 mb-4">
+					<div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px;padding:24px;height:100%;">
+						<div class="mb-3">
+							<h5 class="mb-1">Bölgelere Göre Ortalama Teslimat Hızı (Saat)</h5>
+							<small class="text-muted">İzmit merkez depodan çıkış sonrası alıcıya ulaşma süresi</small>
+						</div>
+						<div id="chart-delivery-speed"></div>
+					</div>
+				</div>
+			</div>
+
+			<!-- En Çok Tercih Edilen Numara Tablosu -->
+			<div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:24px;">
+				<h5 class="mb-3">Numara ve Beden Bazlı Stok Devir Özeti</h5>
+				<div class="table-responsive">
+					<table class="table table-bordered bg-white mb-0">
+						<thead style="background:#F8FAFC;">
+							<tr>
+								<th>Ürün Grubu</th>
+								<th>En Çok Satılan Numara / Beden</th>
+								<th>Ortalama Kutu Hazırlık Süresi</th>
+								<th>Numara Değişim Oranı</th>
+								<th>Memnuniyet Puanı</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td><strong>Sneaker (Erkek / Unisex)</strong></td>
+								<td>42 ve 42.5 EU (%38 Pay)</td>
+								<td>18 Dakika (UV + Barkod Kontrol)</td>
+								<td>%2,1</td>
+								<td>4.92 / 5.00</td>
+							</tr>
+							<tr>
+								<td><strong>Sneaker (Performans / Koşu)</strong></td>
+								<td>43 ve 44 EU (%31 Pay)</td>
+								<td>20 Dakika (Taban + Yedek Bağcık Kontrol)</td>
+								<td>%2,4</td>
+								<td>4.89 / 5.00</td>
+							</tr>
+							<tr>
+								<td><strong>Eşofman &amp; Üst Giyim</strong></td>
+								<td>M ve L Beden (%64 Pay)</td>
+								<td>12 Dakika (Gramaj &amp; Dikiş Kontrol)</td>
+								<td>%1,5</td>
+								<td>4.94 / 5.00</td>
+							</tr>
+							<tr>
+								<td><strong>Aksesuar &amp; Sneaker Bakım</strong></td>
+								<td>Standart / 250 ml Set (%78 Pay)</td>
+								<td>8 Dakika (Sızdırmazlık &amp; Koli Kontrol)</td>
+								<td>%0,3</td>
+								<td>4.97 / 5.00</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Ortak Footer Alanı -->
+	<footer class="footer-area section_gap">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-4 col-md-6 col-sm-6 mb-4 mb-lg-0">
+					<div class="single-footer-widget">
+						<h6>Emsshoe Hakkında</h6>
+						<p>
+							Kocaeli İzmit merkezli Emsshoe; resmi distribütör çıkışlı sneaker koleksiyonlarını, sokak giyim tekstilini ve profesyonel sneaker bakım ekipmanlarını 6 aşamalı orijinallik kontrolüyle sunar.
+						</p>
+						<p class="mb-0" style="color:#E5E5E5;font-weight:500;">
+							<i class="fa fa-map-marker mr-2"></i> Yahya Kaptan Mah. Şehit Ergün Köncü Sok. No: 24/A İzmit / Kocaeli
+						</p>
+						<p class="mt-2 mb-0" style="color:#E5E5E5;font-weight:500;">
+							<i class="fa fa-phone mr-2"></i> 0 (262) 321 48 90 &nbsp;|&nbsp; <i class="fa fa-envelope-o mr-1"></i> iletisim@emsshoe.com.tr
+						</p>
+					</div>
+				</div>
+				<div class="col-lg-2 col-md-6 col-sm-6 mb-4 mb-lg-0">
+					<div class="single-footer-widget">
+						<h6>Kategoriler</h6>
+						<ul class="footer-links-list">
+							<li><a href="category.html?cat=sneaker">Sneaker (40–44.5)</a></li>
+							<li><a href="category.html?cat=giyim">Eşofman &amp; Üst Giyim</a></li>
+							<li><a href="category.html?cat=aksesuar">Aksesuar &amp; Bakım</a></li>
+							<li><a href="category.html?filter=new">Yeni Gelenler</a></li>
+							<li><a href="category.html?filter=discount">İndirimdekiler (%20)</a></li>
+						</ul>
+					</div>
+				</div>
+				<div class="col-lg-3 col-md-6 col-sm-6 mb-4 mb-lg-0">
+					<div class="single-footer-widget">
+						<h6>Kurumsal &amp; Birimler</h6>
+						<ul class="footer-links-list">
+							<li><a href="about.html">Hakkımızda</a></li>
+							<li><a href="mission-vision.html">Misyon &amp; Vizyon</a></li>
+							<li><a href="stats.html">Sayılarla Emsshoe</a></li>
+							<li><a href="birim-lojistik.html">Lojistik &amp; Depo Birimi</a></li>
+							<li><a href="birim-kalite.html">Kalite Kontrol &amp; Orijinallik Birimi</a></li>
+							<li><a href="birim-destek.html">Müşteri Deneyimi &amp; Destek Birimi</a></li>
+						</ul>
+					</div>
+				</div>
+				<div class="col-lg-3 col-md-6 col-sm-6">
+					<div class="single-footer-widget">
+						<h6>Sosyal Medya &amp; Erişim</h6>
+						<p>Yeni lansman ve çekiliş (Raffle) duyuruları için resmi hesaplarımızı takip edin.</p>
+						<div class="footer-social d-flex align-items-center mb-3">
+							<a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fa fa-instagram"></i></a>
+							<a href="https://twitter.com" target="_blank" aria-label="Twitter"><i class="fa fa-twitter"></i></a>
+							<a href="https://youtube.com" target="_blank" aria-label="YouTube"><i class="fa fa-youtube-play"></i></a>
+							<a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fa fa-facebook"></i></a>
+						</div>
+						<a href="contact.html" class="ems-btn-outline" style="font-size:12px;padding:7px 14px;">Şikayet ve Öneri Formu</a>
+					</div>
+				</div>
+			</div>
+			<div class="footer-bottom d-flex justify-content-between align-items-center flex-wrap">
+				<p class="footer-text m-0">
+					&copy; 2026 <strong>Emsshoe Sneaker &amp; Spor Giyim</strong>. Tüm hakları saklıdır.
+				</p>
+				<p class="footer-text m-0" style="color:#E5E7EB;">
+					Tasarım ve Geliştirme: <strong>Muhammet Emin Sarıgül</strong> (Kocaeli Üniversitesi BSM)
+				</p>
+			</div>
+		</div>
+	</footer>
+
+	<script src="js/vendor/jquery-2.2.4.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.11.0/umd/popper.min.js" crossorigin="anonymous"></script>
+	<script src="js/vendor/bootstrap.min.js"></script>
+	<!-- ApexCharts kütüphanesi doğrudan admin_panel/assets/ altından çağrılır -->
+	<script src="admin_panel/assets/vendors/apexcharts/apexcharts.js"></script>
+	<script src="js/emsshoe-data.js"></script>
+	<script>
+		document.addEventListener('DOMContentLoaded', function() {
+			// 1. Aylık Satış Hacmi Grafiği
+			var salesOptions = {
+				chart: {
+					type: 'area',
+					height: 310,
+					toolbar: { show: false },
+					fontFamily: 'Roboto, sans-serif'
+				},
+				colors: ['#111111', '#111827'],
+				dataLabels: { enabled: false },
+				stroke: { curve: 'smooth', width: 3 },
+				series: [
+					{
+						name: 'Sneaker Satışı (Çift)',
+						data: [980, 1120, 1340, 1490, 1620, 1780, 1690, 1850, 2140, 2290, 2480]
+					},
+					{
+						name: 'Eşofman & Aksesuar (Adet)',
+						data: [410, 460, 520, 590, 640, 710, 680, 760, 890, 940, 1080]
+					}
+				],
+				xaxis: {
+					categories: ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas']
+				},
+				fill: {
+					type: 'gradient',
+					gradient: { shadeIntensity: 1, opacityFrom: 0.35, opacityTo: 0.05 }
+				}
+			};
+			new ApexCharts(document.querySelector("#chart-monthly-sales"), salesOptions).render();
+
+			// 2. Kategori Bazlı Ürün Dağılımı (Donut)
+			var catOptions = {
+				chart: {
+					type: 'donut',
+					height: 310,
+					fontFamily: 'Roboto, sans-serif'
+				},
+				labels: ['Sneaker (%62)', 'Eşofman & Üst Giyim (%25)', 'Aksesuar & Bakım (%13)'],
+				series: [62, 25, 13],
+				colors: ['#111111', '#111827', '#64748B'],
+				legend: { position: 'bottom' },
+				dataLabels: { enabled: true }
+			};
+			new ApexCharts(document.querySelector("#chart-category-dist"), catOptions).render();
+
+			// 3. Müşteri Memnuniyet Oranı
+			var satOptions = {
+				chart: {
+					type: 'bar',
+					height: 290,
+					toolbar: { show: false },
+					fontFamily: 'Roboto, sans-serif'
+				},
+				colors: ['#111111', '#888888'],
+				plotOptions: {
+					bar: { horizontal: false, columnWidth: '48%', borderRadius: 4 }
+				},
+				dataLabels: { enabled: false },
+				series: [
+					{ name: 'Genel Memnuniyet (%)', data: [97.2, 97.8, 98.1, 98.4] },
+					{ name: 'İlk Seferde Doğru Kalıp (%)', data: [95.4, 96.2, 97.0, 97.9] }
+				],
+				xaxis: {
+					categories: ['2026 1. Çeyrek', '2026 2. Çeyrek', '2026 3. Çeyrek', '2026 4. Çeyrek']
+				},
+				yaxis: { min: 90, max: 100 }
+			};
+			new ApexCharts(document.querySelector("#chart-customer-satisfaction"), satOptions).render();
+
+			// 4. Bölgesel Teslimat Hızı (Saat)
+			var delOptions = {
+				chart: {
+					type: 'bar',
+					height: 290,
+					toolbar: { show: false },
+					fontFamily: 'Roboto, sans-serif'
+				},
+				colors: ['#111827'],
+				plotOptions: {
+					bar: { horizontal: true, barHeight: '52%', borderRadius: 4 }
+				},
+				dataLabels: {
+					enabled: true,
+					formatter: function(val) { return val + " Saat"; }
+				},
+				series: [{
+					name: 'Ortalama Teslimat Süresi',
+					data: [4.5, 13.5, 18.0, 24.0, 28.5]
+				}],
+				xaxis: {
+					categories: ['Kocaeli (İzmit/Gebze)', 'İstanbul (Anadolu/Avrupa)', 'Sakarya & Bursa', 'Ankara & Eskişehir', 'İzmir & Ege Geneli']
+				}
+			};
+			new ApexCharts(document.querySelector("#chart-delivery-speed"), delOptions).render();
+		});
+	</script>
+</body>
+
+</html>
