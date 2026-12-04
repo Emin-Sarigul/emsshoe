@@ -564,22 +564,41 @@ header.header_area,
     cursor: pointer;
 }
 
+@keyframes emsHeroFade {
+    from { opacity: 0.25; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.active-banner-slider .single-slide {
+    display: none !important;
+}
+
+.active-banner-slider .single-slide.is-active {
+    display: flex !important;
+    animation: emsHeroFade 0.35s ease;
+}
+
 .banner-area .banner-img {
-    display: block !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
     width: 100%;
-    aspect-ratio: 16 / 10;
-    background-color: #F5F5F3;
-    border: 1px solid #E5E5E5;
-    border-radius: 3px;
-    padding: 0;
+    height: 360px;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 12px 16px;
     overflow: hidden;
 }
 
 .banner-area .banner-img img {
     width: 100% !important;
     height: 100% !important;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
     display: block;
 }
 
@@ -588,7 +607,7 @@ header.header_area,
         padding: 24px 0 20px 0 !important;
     }
     .banner-area .banner-content {
-        margin-bottom: 20px;
+        margin-bottom: 16px;
     }
     .banner-area .banner-content h1 {
         font-size: 28px;
@@ -599,9 +618,8 @@ header.header_area,
         margin-bottom: 18px;
     }
     .banner-area .banner-img {
-        aspect-ratio: 16 / 9;
-        height: auto;
-        padding: 0;
+        height: 230px;
+        padding: 8px;
     }
     .banner-area .banner-img img {
         width: 100% !important;
@@ -1193,26 +1211,38 @@ header.header_area,
     border-color: #111111;
 }
 
-/* Bildirim Toast */
+/* Bildirim Toast — Masaüstü & Mobil Tam Alt-Orta Hizalı */
 .ems-toast {
     position: fixed;
+    left: 50%;
+    right: auto;
     bottom: 24px;
-    right: 24px;
+    transform: translateX(-50%);
     z-index: 9999;
     background-color: #111111;
     color: #FFFFFF;
-    padding: 14px 20px;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    box-sizing: border-box;
+    padding: 12px 20px;
     border-radius: 2px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
     font-size: 13px;
     font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
     display: none;
     align-items: center;
-    gap: 10px;
+    justify-content: center;
+    gap: 8px;
 }
 
 .ems-toast.show {
     display: flex;
+}
+
+.ems-toast i {
+    flex-shrink: 0;
 }
 
 /* Footer Özelleştirmesi */
@@ -1252,20 +1282,52 @@ header.header_area,
     margin-bottom: 8px;
 }
 
-.footer-social a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 2px;
-    background-color: #222222;
-    color: #FFFFFF !important;
-    margin-right: 8px;
+.footer-social {
+    gap: 8px;
 }
 
-.footer-social a:hover {
-    background-color: #444444;
+.footer-social a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 40px !important;
+    height: 40px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    line-height: 1 !important;
+    text-align: center !important;
+    border-radius: 2px;
+    background: #222222 !important;
+    color: #FFFFFF !important;
+    transition: background-color 0.2s ease, color 0.2s ease !important;
+}
+
+.footer-social a i,
+.footer-social a svg {
+    color: #FFFFFF !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+    font-size: 15px;
+    transition: color 0.2s ease !important;
+}
+
+.footer-social a:hover,
+.footer-social a:focus,
+.footer-social a:active {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.footer-social a:hover i,
+.footer-social a:focus i,
+.footer-social a:active i,
+.footer-social a:hover svg,
+.footer-social a:focus svg,
+.footer-social a:active svg {
+    color: #111111 !important;
 }
 
 .footer-bottom {

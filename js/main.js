@@ -49,87 +49,81 @@ $(document).ready(function(){
 		============================*/
 
     /*=================================
-    Javascript for banner area carousel
+    Hero Banner Slider (Zero-Dependency Direct Index Control)
     ==================================*/
-    var $bannerSlider = $(".active-banner-slider");
+    var heroSliderEl = document.querySelector(".active-banner-slider");
+    if (heroSliderEl) {
+        var heroSlides = heroSliderEl.querySelectorAll(".single-slide");
+        var heroTotal = heroSlides.length;
+        var currentIndex = 0;
+        var heroAutoplayTimer = null;
 
-    function renderHeroIndicator(index, count) {
-        var safeCount = count || 3;
-        var safeIndex = ((index % safeCount) + safeCount) % safeCount;
-        var currentNum = safeIndex + 1;
-        var formattedCurrent = currentNum < 10 ? "0" + currentNum : "" + currentNum;
-        var formattedTotal = safeCount < 10 ? "0" + safeCount : "" + safeCount;
+        function renderHeroSlide(idx) {
+            if (heroTotal === 0) return;
+            currentIndex = ((idx % heroTotal) + heroTotal) % heroTotal;
 
-        var counterEl = document.getElementById("ems-hero-counter-current");
-        var totalEl = document.getElementById("ems-hero-counter-total");
-        if (counterEl) counterEl.textContent = formattedCurrent;
-        if (totalEl) totalEl.textContent = " / " + formattedTotal;
+            heroSlides.forEach(function(slide, i) {
+                slide.classList.toggle("is-active", i === currentIndex);
+            });
 
-        var dots = document.querySelectorAll(".ems-hero-dot");
-        dots.forEach(function(dot, idx) {
-            dot.classList.toggle("active", idx === safeIndex);
-        });
-    }
+            var currentNum = currentIndex + 1;
+            var formattedCurrent = currentNum < 10 ? "0" + currentNum : "" + currentNum;
+            var formattedTotal = heroTotal < 10 ? "0" + heroTotal : "" + heroTotal;
 
-    function updateHeroCounter(event) {
-        if (!event || !event.relatedTarget) return;
-        var count = (event.item && event.item.count) ? event.item.count : 3;
-        var rawIndex = null;
+            var counterEl = document.getElementById("ems-hero-counter-current");
+            var totalEl = document.getElementById("ems-hero-counter-total");
+            if (counterEl) counterEl.textContent = formattedCurrent;
+            if (totalEl) totalEl.textContent = " / " + formattedTotal;
 
-        if (event.type === "changed") {
-            if (!event.property || event.property.name !== "position") return;
-            rawIndex = event.property.value;
-        } else if (event.item && typeof event.item.index === "number") {
-            rawIndex = event.item.index;
+            document.querySelectorAll(".ems-hero-dot").forEach(function(dot, i) {
+                dot.classList.toggle("active", i === currentIndex);
+            });
         }
 
-        if (rawIndex === null || rawIndex === undefined) return;
+        function startHeroAutoplay() {
+            clearInterval(heroAutoplayTimer);
+            heroAutoplayTimer = setInterval(function() {
+                renderHeroSlide(currentIndex + 1);
+            }, 5000);
+        }
 
-        var relativeIndex = typeof event.relatedTarget.relative === "function"
-            ? event.relatedTarget.relative(rawIndex)
-            : rawIndex;
+        function stopHeroAutoplay() {
+            clearInterval(heroAutoplayTimer);
+            heroAutoplayTimer = null;
+        }
 
-        renderHeroIndicator(relativeIndex, count);
-    }
+        // İlk slaytı başlat ve zamanlayıcıyı kur
+        renderHeroSlide(0);
+        startHeroAutoplay();
 
-    function resetBannerAutoplay() {
-        $bannerSlider.trigger("stop.owl.autoplay");
-        $bannerSlider.trigger("play.owl.autoplay", [5000]);
-    }
+        var bannerAreaEl = document.querySelector(".banner-area");
+        if (bannerAreaEl) {
+            bannerAreaEl.addEventListener("mouseenter", stopHeroAutoplay);
+            bannerAreaEl.addEventListener("mouseleave", startHeroAutoplay);
+        }
 
-    if ($bannerSlider.length) {
-        $bannerSlider.on("initialized.owl.carousel changed.owl.carousel translated.owl.carousel", updateHeroCounter);
+        $("#ems-hero-prev").off("click").on("click", function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            renderHeroSlide(currentIndex - 1);
+            startHeroAutoplay();
+        });
 
-        $bannerSlider.owlCarousel({
-            items: 1,
-            autoplay: true,
-            autoplayTimeout: 5000,
-            autoplayHoverPause: true,
-            loop: true,
-            nav: false,
-            dots: false
+        $("#ems-hero-next").off("click").on("click", function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            renderHeroSlide(currentIndex + 1);
+            startHeroAutoplay();
+        });
+
+        $(".ems-hero-dot").off("click").on("click", function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var slideIndex = parseInt($(this).attr("data-slide"), 10) || 0;
+            renderHeroSlide(slideIndex);
+            startHeroAutoplay();
         });
     }
-
-    $(document).on("click", "#ems-hero-prev", function(e) {
-        e.preventDefault();
-        $bannerSlider.trigger("prev.owl.carousel");
-        resetBannerAutoplay();
-    });
-
-    $(document).on("click", "#ems-hero-next", function(e) {
-        e.preventDefault();
-        $bannerSlider.trigger("next.owl.carousel");
-        resetBannerAutoplay();
-    });
-
-    $(document).on("click", ".ems-hero-dot", function(e) {
-        e.preventDefault();
-        var slideIndex = parseInt($(this).attr("data-slide"), 10) || 0;
-        $bannerSlider.trigger("to.owl.carousel", [slideIndex, 350, true]);
-        renderHeroIndicator(slideIndex, 3);
-        resetBannerAutoplay();
-    });
 
     /*=================================
     Javascript for product area carousel
