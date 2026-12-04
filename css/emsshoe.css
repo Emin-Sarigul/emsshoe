@@ -242,9 +242,26 @@ header.header_area,
     .header_area .navbar .nav .nav-item.submenu ul.dropdown-menu.show {
         display: block !important;
     }
+
+    .header_area .navbar .nav .nav-item.submenu ul.dropdown-menu .nav-item {
+        padding: 0 !important;
+    }
 }
 
-/* Açılır Alt Menüler (Dropdown) */
+/* Mobil/Tablet (<= 991.98px) Header Sol/Sağ 16px İç Boşluk Hizalaması */
+@media (max-width: 991.98px) {
+    .header_area .navbar > .container {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    .header_area .navbar .navbar-collapse {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+}
+
+/* Açılır Alt Menüler (Dropdown) — Monokrom Temizliği (Turuncu/Sarı Kalıntı Yok) */
 .header_area .navbar .nav .nav-item.submenu ul {
     border: 1px solid #E5E5E5 !important;
     border-radius: 2px !important;
@@ -252,26 +269,63 @@ header.header_area,
     min-width: 230px !important;
     background: #FFFFFF !important;
     top: 100% !important;
+    padding: 0 !important;
+}
+
+.header_area .navbar .nav .nav-item.submenu ul:before {
+    display: none !important;
 }
 
 .header_area .navbar .nav .nav-item.submenu ul .nav-item {
+    background: #FFFFFF !important;
+    border: none !important;
     border-bottom: 1px solid #F5F5F3 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.header_area .navbar .nav .nav-item.submenu ul .nav-item:last-child {
+    border-bottom: none !important;
 }
 
 .header_area .navbar .nav .nav-item.submenu ul .nav-item .nav-link {
     line-height: 40px !important;
     color: #111111 !important;
+    background: transparent !important;
     font-size: 13px !important;
     font-weight: 500 !important;
     text-transform: none !important;
     text-decoration: none !important;
     padding: 0 18px !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
 }
 
+.header_area .navbar .nav .nav-item.submenu ul .nav-item.active,
+.header_area .navbar .nav .nav-item.submenu ul .nav-item:hover,
+.header_area .navbar .nav .nav-item.submenu ul .nav-item:focus,
+.header_area .navbar .nav .nav-item.submenu ul .nav-item:active {
+    background: #111111 !important;
+    border-color: #111111 !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.header_area .navbar .nav .nav-item.submenu ul .nav-item.active > .nav-link,
 .header_area .navbar .nav .nav-item.submenu ul .nav-item:hover > .nav-link,
-.header_area .navbar .nav .nav-item.submenu ul .nav-item.active > .nav-link {
+.header_area .navbar .nav .nav-item.submenu ul .nav-item:focus > .nav-link,
+.header_area .navbar .nav .nav-item.submenu ul .nav-item:active > .nav-link,
+.header_area .navbar .nav .nav-item.submenu ul .nav-item .nav-link:hover,
+.header_area .navbar .nav .nav-item.submenu ul .nav-item .nav-link:focus,
+.header_area .navbar .nav .nav-item.submenu ul .nav-item .nav-link:active {
     background: #111111 !important;
     color: #FFFFFF !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
 }
 
 /* Sağ Üst İkonlar: Giriş Yap / Hesap, Sepet, Yönetim */

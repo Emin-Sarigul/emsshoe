@@ -527,7 +527,6 @@ function renderProductCardHTML(product, colClass) {
     }
 
     const oldPriceHTML = product.oldPrice ? `<span class="old-price">${formatTL(product.oldPrice)}</span>` : "";
-    const defaultSize = (product.sizes && product.sizes.length > 0) ? product.sizes[0] : "42";
 
     return `
     <div class="${column}">
@@ -538,7 +537,7 @@ function renderProductCardHTML(product, colClass) {
                     <img src="${product.image}" alt="${product.name}">
                 </a>
                 <div class="ems-hover-actions">
-                    <button type="button" class="ems-hover-add-btn" onclick="addToCart(${product.id}, '${defaultSize}', 1)">
+                    <button type="button" class="ems-hover-add-btn" onclick="openQuickSizeModal(${product.id})">
                         <i class="ti-bag mr-1"></i> Sepete Ekle
                     </button>
                     <a href="single-product.html?id=${product.id}" class="ems-hover-detail-btn" title="Ürün Detayı">
@@ -556,6 +555,118 @@ function renderProductCardHTML(product, colClass) {
             </div>
         </div>
     </div>`;
+}
+
+/* Hızlı Beden / Numara Seçim Modalı (Ürün Kartlarından Sepete Ekle) */
+let _emsQuickModalProduct = null;
+let _emsQuickModalSize = "";
+
+function selectQuickModalSize(sizeVal) {
+    _emsQuickModalSize = sizeVal;
+    const warnEl = document.getElementById('emsQuickSizeWarn');
+    if (warnEl) warnEl.style.display = 'none';
+    document.querySelectorAll('#emsQuickSizesList .ems-size-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-qsize') === sizeVal);
+    });
+}
+
+function confirmQuickAddToCart() {
+    if (!_emsQuickModalProduct) return;
+    if (!_emsQuickModalSize) {
+        const warnEl = document.getElementById('emsQuickSizeWarn');
+        if (warnEl) {
+            warnEl.textContent = "Lütfen sepete eklemeden önce bir numara / beden seçin.";
+            warnEl.style.display = 'block';
+        }
+        return;
+    }
+    addToCart(_emsQuickModalProduct.id, _emsQuickModalSize, 1);
+    if (window.jQuery && window.jQuery.fn && window.jQuery.fn.modal) {
+        window.jQuery('#emsshoeQuickSizeModal').modal('hide');
+    }
+}
+
+function openQuickSizeModal(productId) {
+    const products = getEmsshoeProducts();
+    const product = products.find(p => Number(p.id) === Number(productId));
+    if (!product) return;
+
+    _emsQuickModalProduct = product;
+
+    let modal = document.getElementById('emsshoeQuickSizeModal');
+    if (!modal) {
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = `
+        <div class="modal fade" id="emsshoeQuickSizeModal" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content" style="border-radius:3px;border:1px solid #E5E5E5;">
+                    <div class="modal-header" style="background:#F5F5F3;border-bottom:1px solid #E5E5E5;padding:14px 20px;">
+                        <h6 class="modal-title mb-0" style="font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#111111;">
+                            Hızlı Beden / Numara Seçimi
+                        </h6>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Kapat">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body" style="padding:22px;">
+                        <div class="d-flex align-items-center mb-3 pb-3" style="border-bottom:1px solid #E5E5E5;gap:16px;">
+                            <img id="emsQuickImg" src="" alt="" style="width:78px;height:78px;aspect-ratio:1/1;object-fit:cover;background:#F5F5F3;border:1px solid #E5E5E5;border-radius:2px;flex-shrink:0;">
+                            <div style="min-width:0;">
+                                <div id="emsQuickCat" style="font-size:11px;font-weight:700;text-transform:uppercase;color:#666666;letter-spacing:0.05em;"></div>
+                                <h5 id="emsQuickName" style="font-size:16px;font-weight:700;color:#111111;margin:2px 0 4px;"></h5>
+                                <div id="emsQuickPrice" style="font-size:16px;font-weight:800;color:#111111;"></div>
+                            </div>
+                        </div>
+                        <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#111111;margin-bottom:8px;">
+                            Numara / Beden Seçiniz
+                        </div>
+                        <div id="emsQuickSizesList" class="ems-size-grid mb-2"></div>
+                        <div id="emsQuickSizeWarn" style="display:none;color:#C8102E;font-size:12px;font-weight:600;margin-top:6px;"></div>
+                    </div>
+                    <div class="modal-footer" style="border-top:1px solid #E5E5E5;padding:14px 20px;justify-content:space-between;">
+                        <a id="emsQuickDetailLink" href="single-product.html" class="ems-btn-outline" style="padding:8px 16px;font-size:12px;">Ürün Detayı</a>
+                        <button type="button" class="primary-btn" onclick="confirmQuickAddToCart()" style="line-height:38px;padding:0 24px;cursor:pointer;">
+                            Sepete Ekle
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>`;
+        document.body.appendChild(wrapper.firstElementChild);
+    }
+
+    document.getElementById('emsQuickImg').src = product.image;
+    document.getElementById('emsQuickImg').alt = product.name;
+    document.getElementById('emsQuickCat').textContent = product.categoryLabel || product.category;
+    document.getElementById('emsQuickName').textContent = product.name;
+    document.getElementById('emsQuickPrice').textContent = formatTL(product.price);
+    document.getElementById('emsQuickDetailLink').href = "single-product.html?id=" + product.id;
+
+    const warnEl = document.getElementById('emsQuickSizeWarn');
+    if (warnEl) warnEl.style.display = 'none';
+
+    let sizeOptions = (product.sizes && product.sizes.length > 0) ? product.sizes : ["Standart"];
+    if (product.category === 'sneaker') {
+        sizeOptions = ["40", "41", "42", "43", "44", "44.5"];
+    } else if (product.category === 'giyim') {
+        sizeOptions = ["S", "M", "L", "XL"];
+    } else if (product.category === 'aksesuar' && sizeOptions.length === 1) {
+        sizeOptions = ["Standart"];
+    }
+
+    // Aksesuar tek seçenekse otomatik seçili gelsin; çoklu seçeneklerde kullanıcı seçsin
+    _emsQuickModalSize = (sizeOptions.length === 1) ? sizeOptions[0] : "";
+
+    const listEl = document.getElementById('emsQuickSizesList');
+    listEl.innerHTML = sizeOptions.map(sz => `
+        <button type="button" class="ems-size-btn ${_emsQuickModalSize === sz ? 'active' : ''}" data-qsize="${sz}" onclick="selectQuickModalSize('${sz}')">
+            ${sz}
+        </button>
+    `).join('');
+
+    if (window.jQuery && window.jQuery.fn && window.jQuery.fn.modal) {
+        window.jQuery('#emsshoeQuickSizeModal').modal('show');
+    }
 }
 
 /* Ortak Duyuru Modal Açıcı */
